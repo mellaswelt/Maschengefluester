@@ -871,7 +871,7 @@
             ${p.location ? `<div class="location-tag">👜 ${escapeHtml(p.location)}</div>` : ''}
             <div class="card-meta">
               ${p.hook ? `<span>🪝 ${escapeHtml(p.hook)}</span>` : ''}
-              ${p.startDate ? `<span>📅 ${formatDate(p.startDate)}${daysInfo ? `(${daysInfo})` : ''}</span>` : ''}
+              ${p.startDate ? `<span>📅 ${formatDate(p.startDate)} ${daysInfo ? `(${daysInfo})` : ''}</span>` : ''}
             </div>
           </div>
         `;
@@ -1073,3 +1073,94 @@
     }
 
     // --- WACH-MODUS (SCREEN WAKE LOCK) ---
+    async function toggleWakeLock() {
+      const checkbox = document.getElementById('wake-toggle');
+      if (checkbox.checked) {
+        try {
+          if ('wakeLock' in navigator) {
+            wakeLock = await navigator.wakeLock.request('screen');
+          } else {
+            alert('Dein Browser unterstützt diese Funktion leider nicht automatisch.');
+            checkbox.checked = false;
+          }
+        } catch (err) {
+          checkbox.checked = false;
+        }
+      } else {
+        if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+        }
+      }
+    }
+
+    // --- BACKUP (EXPORT / IMPORT) ---
+    function exportData() {
+      const payload = {
+        version: 1,
+        appOpenCount: appOpenCount,
+        projects: projects
+      };
+      const dataStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().split('T')[0];
+      a.href = url;
+      a.download = `haekel-backup-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedProjects = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.projects) ? parsed.projects : null);
+
+          if (importedProjects) {
+            if (confirm(`Sollen ${importedProjects.length} Projekte aus dem Backup geladen werden? Bestehende Projekte werden dadurch ersetzt.`)) {
+              projects = importedProjects;
+              if (parsed && !Array.isArray(parsed) && typeof parsed.appOpenCount === 'number') {
+                appOpenCount = Math.max(0, Math.floor(parsed.appOpenCount));
+                localStorage.setItem('haekel_app_opens_v1', String(appOpenCount));
+                renderAppOpenCount();
+              }
+              saveToStorage();
+              switchTab('list');
+              alert('Backup erfolgreich wiederhergestellt!');
+            }
+          } else {
+            alert('Die Datei scheint kein gültiges Backup zu sein.');
+          }
+        } catch (err) {
+          alert('Fehler beim Lesen der Datei.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Start
+    incrementAndRenderAppOpens();
+    renderProjectList();
+  </script>
+
+  <script data-goatcounter="https://mellaswelt.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+  </html>
