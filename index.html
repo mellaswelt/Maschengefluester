@@ -511,6 +511,15 @@
       margin: 10px 0;
     }
 
+    .celebration-share-note {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(168, 85, 60, 0.25);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
     /* Forms */
     .form-group {
       margin-bottom: 14px;
@@ -581,29 +590,12 @@
       color: #7D541E;
     }
 
-    /* App Open Counter Box */
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    /* Maschen-Post / Inspiration Cards */
+    /* Maschen-Post Impulskarte, Eigene Grafik & Mitmach-Karte */
     .spotlight-card {
       background: linear-gradient(135deg, #FFFDF9 0%, var(--primary-light) 100%);
       border: 1px solid #EBCBC1;
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px 18px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
@@ -612,20 +604,108 @@
       background: var(--card);
       color: var(--primary-dark);
       border: 1px solid #EBCBC1;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 20px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .spotlight-text {
-      font-size: 1.05rem;
-      line-height: 1.5;
+      font-size: 1.08rem;
+      line-height: 1.55;
       font-weight: 600;
       color: var(--text);
-      margin: 0 0 14px 0;
+      margin: 0 0 16px 0;
     }
-    .insta-banner {
+    .spotlight-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .quote-graphic-preview {
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin: 10px 0 12px;
+      border: 1px solid rgba(51, 45, 41, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 185px;
+    }
+    .theme-cream {
+      background: linear-gradient(145deg, #FFFDF9 0%, #F4ECE1 100%);
+      color: #332D29;
+    }
+    .theme-terracotta {
+      background: linear-gradient(145deg, #C86D51 0%, #A8553C 100%);
+      color: #FFFFFF;
+    }
+    .theme-sage {
+      background: linear-gradient(145deg, #6B8E78 0%, #50705C 100%);
+      color: #FFFFFF;
+    }
+    .quote-graphic-body {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.48;
+      white-space: pre-line;
+      margin: 6px 0 16px;
+    }
+    .quote-graphic-footer {
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.85;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .theme-picker {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .theme-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .theme-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .saved-quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .saved-quote-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .saved-quote-text {
+      flex: 1;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .community-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -636,6 +716,25 @@
       flex-direction: column;
       gap: 10px;
     }
+    .community-ideas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .idea-chip {
+      background: #FAF6F0;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    .community-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
     .insta-btn {
       display: inline-flex;
       align-items: center;
@@ -645,28 +744,10 @@
       color: white;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 12px 16px;
+      font-size: 0.9rem;
+      padding: 11px 14px;
       border-radius: 12px;
       text-align: center;
-    }
-    .fact-list-item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .fact-list-item:last-child { border-bottom: none; }
-    .fact-cat {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-bottom: 3px;
-    }
-    .fact-body {
-      font-size: 0.93rem;
-      line-height: 1.45;
-      color: var(--text);
     }
 
     /* Glossary Table */
@@ -791,6 +872,14 @@
       <button class="icon-btn" onclick="copyProjectSummary()" style="width:100%; justify-content:center; padding:10px;">
         📋 Projekt-Zusammenfassung kopieren
       </button>
+      <div class="celebration-share-note">
+        ✨ <strong>Magst du dein fertiges Werk zeigen?</strong> Teil dein Ergebnis gern auf Instagram oder in deinem Status und markiere <strong>@mellas_welt</strong> – ich freue mich immer sehr über Maschen-Post aus der Community!
+        <div style="margin-top:8px;">
+          <button class="icon-btn" onclick="shareFinishedProjectPrompt()" style="width:100%; justify-content:center; padding:9px; font-size:0.86rem; background:var(--accent-light); border-color:#E8C794; color:#6F4917;">
+            📸 Werk-Caption mit @mellas_welt teilen / kopieren
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Zähler Bereich -->
@@ -912,10 +1001,11 @@
     </form>
   </main>
 
-  <!-- VIEW 4: MASCHEN-POST (FAKTEN, TIPPS, WITZE, WERKSTATT & PAUSE) -->
+  <!-- VIEW 4: MASCHEN-POST (IMPULSFRAGEN, EIGENE GRAFIK & MITMACH-ANREIZ) -->
   <main id="view-post" class="container hidden">
     <div class="filter-bar">
       <button class="pill active" onclick="setFactFilter('all', this)">Alle</button>
+      <button class="pill" onclick="setFactFilter('fragen', this)">🤔 Impulsfragen</button>
       <button class="pill" onclick="setFactFilter('werkstatt', this)">🧵 Werkstatt mellas_welt</button>
       <button class="pill" onclick="setFactFilter('pause', this)">🧘‍♀️ Pause</button>
       <button class="pill" onclick="setFactFilter('tipp', this)">💡 Tipps</button>
@@ -923,49 +1013,85 @@
       <button class="pill" onclick="setFactFilter('witz', this)">😄 Schmunzler</button>
     </div>
 
-    <!-- Zufalls-Karte -->
+    <!-- Zufalls-Impulskarte -->
     <div class="spotlight-card">
       <span class="spotlight-tag" id="spotlight-cat">✨ Maschen-Impuls</span>
       <p class="spotlight-text" id="spotlight-text"></p>
-      <button class="icon-btn" onclick="nextFact()" style="width:100%; justify-content:center; padding:11px;">
-        🎲 Nächster Impuls
-      </button>
-    </div>
-
-    <!-- Instagram Brücke -->
-    <div class="insta-banner">
-      <div style="font-weight: 700; font-size: 1rem;">🧶 Mehr Häkel-Inspiration auf Instagram</div>
-      <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.45;">
-        Neugierig, was bei mir gerade auf der Nadel liegt? Schau auf <strong>@mellas_welt</strong> vorbei – dort teile ich fertige Amigurumis, Garnideen und Einblicke rund ums Handarbeiten.
+      <div class="spotlight-actions">
+        <button class="icon-btn" onclick="nextFact()" style="justify-content:center; padding:11px;">
+          🎲 Nächster Impuls
+        </button>
+        <button class="icon-btn" onclick="shareCurrentFact()" style="justify-content:center; padding:11px 14px; background:var(--accent-light); border-color:#E8C794; color:#6F4917;">
+          📤 Teilen
+        </button>
       </div>
-      <a class="insta-btn" href="https://www.instagram.com/mellas_welt/" target="_blank" rel="noopener">
-        📸 Zu @mellas_welt auf Instagram
-      </a>
     </div>
 
-    <!-- Sammlung zum Stöbern -->
+    <!-- Eigene Sprüche, Gedanken & Witze als Grafik teilen -->
     <div class="section-box">
-      <div class="section-title"><span>📚 Kleine Woll- & Maschen-Sammlung</span></div>
-      <div id="facts-list-container"></div>
+      <div class="section-title">
+        <span>✍️ Eigener Spruch & Grafik</span>
+        <button type="button" class="text-btn" onclick="useCurrentImpulseAsDraft()">Impuls übernehmen</button>
+      </div>
+      <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px; line-height:1.45;">
+        Schreib deinen eigenen Spruch, Gedanken, Witz oder eine Antwort auf eine Impulsfrage – mit deiner eigenen Handschrift und Wiedererkennungswert.
+      </div>
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <textarea id="custom-quote-input" oninput="renderCustomQuotePreview()" placeholder="Dein eigener Gedanke, Spruch oder Witz..."></textarea>
+      </div>
+
+      <div class="theme-picker">
+        <button type="button" id="theme-btn-cream" class="theme-btn active" onclick="setQuoteTheme('cream')">🕯️ Creme</button>
+        <button type="button" id="theme-btn-terracotta" class="theme-btn" onclick="setQuoteTheme('terracotta')">🧶 Terrakotta</button>
+        <button type="button" id="theme-btn-sage" class="theme-btn" onclick="setQuoteTheme('sage')">🌿 Salbei</button>
+      </div>
+
+      <div id="quote-graphic-preview" class="quote-graphic-preview theme-cream">
+        <div id="quote-graphic-body" class="quote-graphic-body">Dein eigener Gedanke erscheint hier als schöne Grafik – ganz nach dir.</div>
+        <div class="quote-graphic-footer">
+          <span>mellas_welt</span>
+          <span>MaschenGeflüster</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <button type="button" class="icon-btn" onclick="saveCustomQuote()" style="justify-content:center; padding:11px;">
+          💾 Spruch merken
+        </button>
+        <button type="button" class="btn-primary" onclick="shareQuoteAsImage()" style="margin-top:0; padding:11px; font-size:0.92rem;">
+          📤 Grafik teilen
+        </button>
+      </div>
+
+      <div id="saved-quotes-container" class="saved-quotes-list"></div>
+    </div>
+
+    <!-- Community-Mitmach-Anreiz für Instagram -->
+    <div class="community-card">
+      <div style="font-weight: 700; font-size: 1rem;">📸 Zeig dein Werk & markiere @mellas_welt</div>
+      <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.45;">
+        Du hast ein Projekt beendet, eine schöne Garnkombi entdeckt oder nutzt den Begleiter im Alltag? Teil dein Bild gern auf Instagram oder in deinem Status und tagge <strong>@mellas_welt</strong>.
+      </div>
+      <div class="community-ideas">
+        <span class="idea-chip">🧸 Fertiges Projekt</span>
+        <span class="idea-chip">🧶 Garn & Nadel</span>
+        <span class="idea-chip">☕ Maschen-Pause</span>
+        <span class="idea-chip">📱 Im Alltag dabei</span>
+      </div>
+      <div class="community-actions">
+        <button class="icon-btn" onclick="shareCommunityInvite()" style="justify-content:center; padding:11px 12px; font-size:0.86rem;">
+          ✍️ Caption kopieren
+        </button>
+        <a class="insta-btn" href="https://www.instagram.com/mellas_welt/" target="_blank" rel="noopener">
+          📸 Zu @mellas_welt
+        </a>
+      </div>
     </div>
   </main>
 
   <!-- VIEW 5: SPICKZETTEL & BACKUP -->
   <main id="view-tools" class="container hidden">
-    <div class="section-box">
-      <div class="section-title"><span>📊 App-Nutzung</span></div>
-      <div class="stat-row">
-        <div>
-          <div style="font-weight: 700;">App geöffnet</div>
-          <div style="font-size: 0.78rem; color: var(--text-muted);">Gezählt bei jedem Laden/Öffnen</div>
-        </div>
-        <div class="stat-value" id="app-open-count">0</div>
-      </div>
-      <div style="display:flex; justify-content:flex-end;">
-        <button class="text-btn" onclick="resetAppOpenCount()">Öffnungszähler auf 0 setzen</button>
-      </div>
-    </div>
-
     <div class="section-box">
       <div class="section-title"><span>📖 Häkel-Abkürzungen (DE / US / UK)</span></div>
       <table>
@@ -1027,23 +1153,76 @@
   </nav>
 
   <script>
-    // --- MASCHEN-POST INHALTE ---
+    // --- MASCHEN-POST IMPULSE & IMPULSFRAGEN ---
     const MASCHEN_FACTS = [
+      // 🤔 Impulsfragen zum Nachdenken (9)
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Wann greifst du am liebsten zur Häkelnadel: um runterzukommen und abzuschalten – oder weil du unbedingt sehen willst, wie es weitergeht?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Was macht ein Stück für dich wirklich „fertig“ – die letzte Masche, das Vernähen oder der Moment, in dem es seinen Platz gefunden hat?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Welche kleine Abweichung von einer Anleitung hat bei dir schon mal etwas Schöneres entstehen lassen als gedacht?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Was würdest du jemandem sagen, der gerade frustriert ist, weil eine Runde nicht auf Anhieb klappt?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Welche Farbe oder welches Garn zieht dich gerade an – und warum genau das?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Wo sitzt du am liebsten, wenn du ein paar Runden häkelst – und wie fühlt sich dieser Platz für dich an?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Wann ist ein Pausieren für dich ein gutes Zeichen – und wann merkst du, dass nur eine kleine Runde fehlt?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Was bleibt von einem handgemachten Stück länger hängen: wie perfekt die Maschen sind oder wer es gemacht hat?' },
+      { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Welches angefangene Stück wartet gerade leise auf dich – und brauchst du es wirklich heute oder darf es noch warten?' },
+
+      // 🧵 Werkstatt mellas_welt (10)
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Ein Projekt muss nicht an einem Stück durchlaufen: Gerade bei kleinen Figuren oder Accessoires darf eine Runde auch einfach mal bis zum nächsten freien Moment warten.' },
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Reste müssen nicht perfekt sortiert sein, bevor sie genutzt werden – oft entsteht aus ein paar übrig gebliebenen Knäueln erst die schönste Farbkombination.' },
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Wenn sich beim Häkeln etwas verheddert oder zu stramm anfühlt, ist das kein Scheitern – meistens ist es nur ein Zeichen für eine kleine Verschnaufpause.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Ein gemütlicher Projektbeutel macht den Unterschied: Wenn alles zusammen liegt, fällt der Start zwischen Tür und Angel viel leichter.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Manchmal darf ein angefangenes Stück einfach ein paar Tage ruhen, bis der Kopf wieder frei dafür ist – es läuft ja nicht weg.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Kleine Änderungen an einer Anleitung sind kein Regelbruch, sondern genau das, was ein Stück persönlich macht.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Lieber in ruhigen Minuten ein paar saubere Runden häkeln als gehetzt viele Maschen – die Freude am Tun zählt.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Unterschiedliche Garne fühlen sich an derselben Nadel völlig anders an – das Ausprobieren gehört einfach dazu.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Auch ein unfertiger Korb voller Ideen ist ein guter Korb – Hauptsache, es macht Spaß, wenn du hineinblickst.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Wenn ein Teil beim ersten Mal nicht ganz sitzt: kurz durchatmen, auftrennen oder neu ansetzen – oft wird es beim zweiten Mal sogar schöner.' },
+
+      // 🧘‍♀️ Pause (10)
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Die Hand wird müde oder der Kopf braucht Abstand? Leg die Nadel für 5 Minuten beiseite, trink ein Glas Wasser oder schau kurz aus dem Fenster.' },
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Kurze Hand-Pause: Hände locker ausschütteln, Finger sanft spreizen und die Schultern einmal bewusst fallen lassen.' },
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Wenn der Faden ständig zwirbelt: Knäuel kurz abwickeln, den Faden aushängen lassen und erst dann weitermachen.' },
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Es muss heute nicht immer weitergehen. Manchmal reicht eine einzige saubere Runde – oder einfach eine Pause bis morgen.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Blick vom Garn lösen: Schau für 20 Sekunden in die Ferne, damit sich deine Augen kurz erholen können.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Wenn sich das Zählen zäh anfühlt: Mach das Buch oder die Anleitung zu und gönn dir eine kleine Teepause.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Steh kurz auf, streck dich einmal lang durch und komm nur dann zurück, wenn es sich noch gut anfühlt.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Zählfehler in der Runde? Kein Drama – leg die Nadel kurz weg, statt dich darüber zu ärgern.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Eine kleine Handgelenk-Runde: Kreise die Handgelenke sanft in beide Richtungen, bevor du weitermachst.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Du musst ein Projekt nicht heute fertig bekommen. Manchmal ist das beste Weitermachen ein bewusster Stopp.' },
+
+      // 💡 Tipps (10)
       { cat: 'tipp', label: '💡 Häkel-Tipp', text: 'Bei sehr dunklem Garn hilft ein heller Untergrund auf dem Schoß (z. B. ein weißes Tuch) – so siehst du jede einzelne Masche deutlich besser.' },
-      { cat: 'funfact', label: '🐑 Funfact', text: 'Häkeln lässt sich im Gegensatz zum Stricken kaum vollständig maschinell nachahmen: Echte Häkelmaschen entstehen bis heute fast immer durch Handarbeit.' },
-      { cat: 'witz', label: '😄 Schmunzler', text: '„Ich habe keinen Wollvorrat – ich betreibe ein gut sortiertes Textilmuseum für zukünftige Projekte.“' },
-      { cat: 'wissen', label: '🧵 Wissenswertes', text: 'Auf jeder Banderole steht eine Partienummer (Lot). Wenn du größere Stücke häkelst, kaufe am besten direkt genug Knäuel derselben Partie, damit es keine minimalen Farbunterschiede gibt.' },
       { cat: 'tipp', label: '💡 Amigurumi-Tipp', text: 'Wenn du bei Amigurumis mit „Yarn Under“ (Faden von oben holen) statt „Yarn Over“ häkelst, werden die Maschen kleiner, kreuzförmiger und die Füllwatte blitzt kaum durch.' },
+      { cat: 'tipp', label: '💡 Runden-Tipp', text: 'Ein kleiner Kontrastfaden als Rundenmarkierer lässt sich bei Spiralrunden einfach hochlegen – so musst du nicht nach jeder Runde einen Plastikmarker umhängen.' },
+      { cat: 'tipp', label: '💡 Garn-Tipp', text: 'Wickle den Anfangsfaden bei kleinen Knäueln nicht zu fest um den Finger, sonst startet die erste Runde unnötig stramm.' },
+      { cat: 'tipp', label: '💡 Nadel-Tipp', text: 'Wenn das Garn leicht splisst, hilft oft eine glattere Nadelspitze oder eine halbe Nadelstärke passender zum Garn.' },
+      { cat: 'tipp', label: '💡 Ordnung-Tipp', text: 'Notiere dir bei angefangenen Teilen direkt, in welcher Runde du bist und ob du zu- oder abnimmst – das spart späteres Suchen.' },
+      { cat: 'tipp', label: '💡 Ausstopf-Tipp', text: 'Füllwatte bei Amigurumis lieber in kleinen Flocken nach und nach einfüllen als in einem großen Klumpen – so wird die Form gleichmäßiger.' },
+      { cat: 'tipp', label: '💡 Vernäh-Tipp', text: 'Lass am Ende eines Teils immer ein ausreichend langes Fadenstück stehen, damit du bequem annähen oder vernähen kannst.' },
+      { cat: 'tipp', label: '💡 Licht-Tipp', text: 'Tageslicht oder eine warme Lampe direkt über der Arbeit hilft enorm bei flauschigen oder strukturierten Garnen.' },
+      { cat: 'tipp', label: '💡 Maschen-Tipp', text: 'Wenn die Kanten beim Reihenhäkeln schief werden, zähle am Ende jeder Reihe kurz die Maschen nach, bevor du wendest.' },
+
+      // 🐑 Funfacts (9)
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Häkeln lässt sich im Gegensatz zum Stricken kaum vollständig maschinell nachahmen: Echte Häkelmaschen entstehen bis heute fast immer durch Handarbeit.' },
       { cat: 'funfact', label: '🐑 Funfact', text: 'Schafwolle kann bis zu einem Drittel ihres eigenen Gewichts an Feuchtigkeit aufnehmen, ohne sich klamm anzufühlen – und bleibt trotzdem angenehm warm.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Handarbeiten wie Häkeln und Stricken wirken durch die gleichmäßigen, wiederholenden Bewegungen ähnlich beruhigend auf Puls und Kopf wie eine kleine Pause vom Bildschirm.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Das Wort „Amigurumi“ setzt sich aus japanischen Wörtern für „gehäkelt/gestrickt“ und „Puppe/Plüschtier“ zusammen.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Früher wurden Häkelnadeln nicht nur aus Metall oder Holz gefertigt, sondern auch aus Knochen, Elfenbein oder Perlmutt.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Lanolin (Wollfett) schützt das Schaf im Regen – und macht unbehandelte Wolle auf natürliche Weise wasserabweisend.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Bei vielen klassischen Amigurumis wird in fortlaufenden Spiralrunden gehäkelt, ganz ohne jede Runde mit einer Kettmasche zu schließen.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Alpaka-Fasern enthalten winzige Lufteinschlüsse, sind sehr leicht und kratzen meist deutlich weniger als klassische Schafwolle.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Baumwollgarn ist formstabil und hitzebeständig – deshalb eignet es sich so gut für Topflappen, Waschlappen und Spielzeug.' },
+
+      // 😄 Schmunzler (9)
+      { cat: 'witz', label: '😄 Schmunzler', text: '„Ich habe keinen Wollvorrat – ich betreibe ein gut sortiertes Textilmuseum für zukünftige Projekte.“' },
       { cat: 'witz', label: '😄 Schmunzler', text: 'Nur noch eine Runde. Und danach noch eine. Plötzlich ist es 01:30 Uhr und der Teddy hat schon zwei Ohren.' },
-      { cat: 'wissen', label: '🧵 Wissenswertes', text: 'US- und UK-Häkelbegriffe heißen oft gleich, bedeuten aber etwas anderes: Ein „dc“ ist in US-Anleitungen eine feste Masche (fM), in UK-Anleitungen aber ein Stäbchen (Stb)!' }
+      { cat: 'witz', label: '😄 Schmunzler', text: 'Häkeln ist das einzige Hobby, bei dem man stundenlang Knoten macht – und am Ende trotzdem entspannter ist als vorher.' },
+      { cat: 'witz', label: '😄 Schmunzler', text: 'Mein Projektbeutel und ich haben eine feste Vereinbarung: Wir kaufen nur noch Garn, wenn es „ganz dringend“ gebraucht wird.' },
+      { cat: 'witz', label: '😄 Schmunzler', text: '„Warum liegen hier drei angefangene Projekte?“ – „Das ist kein Chaos, das ist kreative Parallelität!“' },
+      { cat: 'witz', label: '😄 Schmunzler', text: 'Die wahrscheinlich gefährlichsten Worte beim Häkeln: „Das zähle ich im Kopf mit, dafür brauche ich keinen Zähler.“' },
+      { cat: 'witz', label: '😄 Schmunzler', text: 'Garn in der Hand und die Welt da draußen kann kurz warten – zumindest für die nächsten zehn Runden.' },
+      { cat: 'witz', label: '😄 Schmunzler', text: 'Manchmal verschwindet eine Häkelnadel nicht – sie geht nur kurz in den Urlaub im Sofakissen.' },
+      { cat: 'witz', label: '😄 Schmunzler', text: 'Zählen beim Häkeln: Eins, zwei, drei, vier … Moment, war das jetzt vier oder fünf? Wir fangen einfach noch mal an.' }
     ];
 
     const PAUSE_IDEEN = [
@@ -1057,6 +1236,193 @@
     let currentFactFilter = 'all';
     let currentFactIndex = Math.floor(Math.random() * MASCHEN_FACTS.length);
     let lastSummaryText = '';
+    let currentQuoteTheme = 'cream';
+    let customQuotes = JSON.parse(localStorage.getItem('eigene_sprueche_v1')) || [];
+
+    function saveCustomQuotes() {
+      localStorage.setItem('eigene_sprueche_v1', JSON.stringify(customQuotes));
+    }
+
+    function setQuoteTheme(theme) {
+      currentQuoteTheme = theme;
+      ['cream', 'terracotta', 'sage'].forEach(t => {
+        const btn = document.getElementById('theme-btn-' + t);
+        if (btn) btn.classList.toggle('active', t === theme);
+      });
+      renderCustomQuotePreview();
+    }
+
+    function getActiveQuoteText() {
+      const val = (document.getElementById('custom-quote-input')?.value || '').trim();
+      return val || 'Dein eigener Gedanke, Spruch oder Witz erscheint hier als Grafik – ganz nach dir.';
+    }
+
+    function renderCustomQuotePreview() {
+      const box = document.getElementById('quote-graphic-preview');
+      const body = document.getElementById('quote-graphic-body');
+      if (!box || !body) return;
+
+      box.classList.remove('theme-cream', 'theme-terracotta', 'theme-sage');
+      box.classList.add('theme-' + currentQuoteTheme);
+      body.innerText = getActiveQuoteText();
+    }
+
+    function useCurrentImpulseAsDraft() {
+      const activeItem = MASCHEN_FACTS[currentFactIndex] || MASCHEN_FACTS[0];
+      const input = document.getElementById('custom-quote-input');
+      if (input) {
+        input.value = activeItem.text;
+        renderCustomQuotePreview();
+      }
+    }
+
+    function saveCustomQuote() {
+      const input = document.getElementById('custom-quote-input');
+      const text = (input?.value || '').trim();
+      if (!text) {
+        alert('Schreib erst einen eigenen Spruch oder Gedanken hinein.');
+        return;
+      }
+      customQuotes.unshift({
+        id: Date.now().toString(),
+        text: text,
+        theme: currentQuoteTheme
+      });
+      saveCustomQuotes();
+      renderSavedQuotes();
+    }
+
+    function loadSavedQuote(id) {
+      const q = customQuotes.find(x => x.id === id);
+      if (!q) return;
+      document.getElementById('custom-quote-input').value = q.text;
+      setQuoteTheme(q.theme || 'cream');
+    }
+
+    function deleteSavedQuote(id) {
+      customQuotes = customQuotes.filter(x => x.id !== id);
+      saveCustomQuotes();
+      renderSavedQuotes();
+    }
+
+    function renderSavedQuotes() {
+      const container = document.getElementById('saved-quotes-container');
+      if (!container) return;
+      if (customQuotes.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = customQuotes.map(q => `
+        <div class="saved-quote-item">
+          <div class="saved-quote-text" onclick="loadSavedQuote('${q.id}')">${escapeHtml(q.text)}</div>
+          <button type="button" class="text-btn" style="color:var(--danger);" onclick="deleteSavedQuote('${q.id}')">Löschen</button>
+        </div>
+      `).join('');
+    }
+
+    function buildQuoteCanvas(text, theme) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1080;
+      const ctx = canvas.getContext('2d');
+
+      const palette = {
+        cream: { bg1: '#FFFDF9', bg2: '#F2E7D8', text: '#332D29', muted: '#8A7E74', accent: '#C86D51', border: '#E4D6C5' },
+        terracotta: { bg1: '#C86D51', bg2: '#A55238', text: '#FFFFFF', muted: 'rgba(255,255,255,0.82)', accent: '#FBF2E4', border: 'rgba(255,255,255,0.28)' },
+        sage: { bg1: '#6B8E78', bg2: '#4E6D59', text: '#FFFFFF', muted: 'rgba(255,255,255,0.82)', accent: '#FBF2E4', border: 'rgba(255,255,255,0.28)' }
+      }[theme] || { bg1: '#FFFDF9', bg2: '#F2E7D8', text: '#332D29', muted: '#8A7E74', accent: '#C86D51', border: '#E4D6C5' };
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, palette.bg1);
+      grad.addColorStop(1, palette.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(54, 54, canvas.width - 108, canvas.height - 108);
+
+      // Oberer Wiedererkennungs-Akzent
+      ctx.fillStyle = palette.accent;
+      ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('🧶 mellas_welt', 110, 145);
+
+      // Textumbruch berechnen
+      const maxWidth = canvas.width - 220;
+      const fontSize = text.length > 180 ? 42 : (text.length > 90 ? 50 : 58);
+      const lineHeight = Math.round(fontSize * 1.42);
+      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.fillStyle = palette.text;
+      ctx.textAlign = 'center';
+
+      const paragraphs = text.split('\n');
+      const lines = [];
+      paragraphs.forEach(para => {
+        const words = para.split(' ');
+        let current = '';
+        words.forEach(word => {
+          const testLine = current ? `${current} ${word}` : word;
+          if (ctx.measureText(testLine).width > maxWidth && current) {
+            lines.push(current);
+            current = word;
+          } else {
+            current = testLine;
+          }
+        });
+        lines.push(current);
+      });
+
+      const totalTextHeight = lines.length * lineHeight;
+      let startY = (canvas.height - totalTextHeight) / 2 + fontSize * 0.35;
+      lines.forEach(line => {
+        ctx.fillText(line, canvas.width / 2, startY);
+        startY += lineHeight;
+      });
+
+      // Unterer Wiedererkennungs-Stempel
+      ctx.fillStyle = palette.muted;
+      ctx.font = '600 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MaschenGeflüster · @mellas_welt', canvas.width / 2, canvas.height - 105);
+
+      return canvas;
+    }
+
+    async function shareQuoteAsImage() {
+      const rawText = (document.getElementById('custom-quote-input')?.value || '').trim();
+      if (!rawText) {
+        alert('Schreib erst einen eigenen Spruch oder Gedanken, damit eine Grafik erstellt werden kann.');
+        return;
+      }
+
+      const canvas = buildQuoteCanvas(rawText, currentQuoteTheme);
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'mellas_welt-spruch.png', { type: 'image/png' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'mellas_welt',
+              text: `${rawText}\n\n@mellas_welt`
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mellas_welt-spruch.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        alert('Spruch-Grafik heruntergeladen – jetzt kannst du sie direkt auf Instagram oder in WhatsApp teilen!');
+      }, 'image/png');
+    }
 
     function setFactFilter(filter, btn) {
       currentFactFilter = filter;
@@ -1093,19 +1459,65 @@
 
       document.getElementById('spotlight-cat').innerText = activeItem.label;
       document.getElementById('spotlight-text').innerText = activeItem.text;
+      renderCustomQuotePreview();
+      renderSavedQuotes();
+    }
 
-      const listEl = document.getElementById('facts-list-container');
-      listEl.innerHTML = pool.map(item => `
-        <div class="fact-list-item">
-          <div class="fact-cat">${escapeHtml(item.label)}</div>
-          <div class="fact-body">${escapeHtml(item.text)}</div>
-        </div>
-      `).join('');
+    async function shareTextWithFallback(text, alertMsg) {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'MaschenGeflüster',
+            text: text
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert(alertMsg);
+        }).catch(() => {
+          prompt('Text zum Kopieren:', text);
+        });
+      } else {
+        prompt('Text zum Kopieren:', text);
+      }
+    }
+
+    async function shareCurrentFact() {
+      const pool = getFilteredFacts();
+      const activeItem = MASCHEN_FACTS[currentFactIndex] || pool[0] || MASCHEN_FACTS[0];
+      const shareText = `${activeItem.label}\n${activeItem.text}\n\n— MaschenGeflüster · @mellas_welt`;
+      await shareTextWithFallback(
+        shareText,
+        'Impuls kopiert – jetzt kannst du ihn in deinen WhatsApp-Status oder nach Instagram einfügen!'
+      );
+    }
+
+    async function shareCommunityInvite() {
+      const inviteText = 'Meine heutige Maschen-Runde & ein bisschen Woll-Liebe 🧶✨\n\nZeig dein Werk oder deinen Häkel-Alltag gern auf Instagram und markiere @mellas_welt!';
+      await shareTextWithFallback(
+        inviteText,
+        'Caption kopiert – bereit für deinen Instagram-Post, deine Story oder deinen WhatsApp-Status mit @mellas_welt!'
+      );
+    }
+
+    async function shareFinishedProjectPrompt() {
+      const p = projects.find(x => x.id === currentProjectId);
+      const projName = p ? p.name : 'Mein Projekt';
+      const hookPart = p && p.hook ? ` (Nadel ${p.hook})` : '';
+      const caption = `Fertig geworden: ${projName}${hookPart} 🧶🎉\n\nGetrackt mit dem MaschenGeflüster-Begleiter · @mellas_welt`;
+      await shareTextWithFallback(
+        caption,
+        'Werk-Caption kopiert – jetzt kannst du dein fertiges Projekt auf Instagram teilen und @mellas_welt markieren!'
+      );
     }
 
     // --- DATEN-VERWALTUNG ---
     let projects = JSON.parse(localStorage.getItem('haekel_projekte_v1')) || [];
-    let appOpenCount = parseInt(localStorage.getItem('haekel_app_opens_v1') || '0', 10);
     let currentFilter = 'all';
     let currentProjectId = null;
     let wakeLock = null;
@@ -1134,24 +1546,6 @@
 
     function saveToStorage() {
       localStorage.setItem('haekel_projekte_v1', JSON.stringify(projects));
-    }
-
-    function incrementAndRenderAppOpens() {
-      appOpenCount += 1;
-      localStorage.setItem('haekel_app_opens_v1', String(appOpenCount));
-      renderAppOpenCount();
-    }
-
-    function renderAppOpenCount() {
-      const el = document.getElementById('app-open-count');
-      if (el) el.innerText = String(appOpenCount);
-    }
-
-    function resetAppOpenCount() {
-      if (!confirm('Den Zähler für geöffnete App-Starts wirklich auf 0 setzen?')) return;
-      appOpenCount = 0;
-      localStorage.setItem('haekel_app_opens_v1', '0');
-      renderAppOpenCount();
     }
 
     // --- NAVIGATION & VIEWS ---
@@ -1185,7 +1579,6 @@
         document.getElementById('nav-tools').classList.add('active');
         document.getElementById('header-title').innerText = '📖 Hilfen & Backup';
         document.getElementById('header-actions').innerHTML = '';
-        renderAppOpenCount();
         showView('view-tools');
       }
     }
@@ -1627,7 +2020,6 @@
     function exportData() {
       const payload = {
         version: 1,
-        appOpenCount: appOpenCount,
         projects: projects
       };
       const dataStr = JSON.stringify(payload, null, 2);
@@ -1655,11 +2047,6 @@
           if (importedProjects) {
             if (confirm(`Sollen ${importedProjects.length} Projekte aus dem Backup geladen werden? Bestehende Projekte werden dadurch ersetzt.`)) {
               projects = importedProjects;
-              if (parsed && !Array.isArray(parsed) && typeof parsed.appOpenCount === 'number') {
-                appOpenCount = Math.max(0, Math.floor(parsed.appOpenCount));
-                localStorage.setItem('haekel_app_opens_v1', String(appOpenCount));
-                renderAppOpenCount();
-              }
               saveToStorage();
               switchTab('list');
               alert('Backup erfolgreich wiederhergestellt!');
@@ -1685,11 +2072,10 @@
     }
 
     // Start
-    incrementAndRenderAppOpens();
     renderProjectList();
   </script>
 
   <script data-goatcounter="https://mellaswelt.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>
-                                                      </html>
+</html>
