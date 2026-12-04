@@ -95,7 +95,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       scrollbar-width: none;
     }
     .filter-bar::-webkit-scrollbar { display: none; }
@@ -116,6 +116,49 @@
       background: var(--primary);
       color: white;
       border-color: var(--primary);
+    }
+
+    /* Search & Attribute Filters */
+    .search-filter-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .filter-selects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .filter-selects select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .filter-reset-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     /* Project Cards */
@@ -183,6 +226,18 @@
       color: var(--text-muted);
     }
 
+    .card-yarn-hint {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #FAF6F0;
+      padding: 6px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     /* Floating Action Button */
     .fab {
       position: fixed;
@@ -222,7 +277,7 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -385,6 +440,77 @@
       font-weight: 600;
     }
 
+    /* Pause & Milestone & Celebration Boxes */
+    .pause-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--secondary-light);
+      border: 1px solid #C8DDD0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2F4F3B;
+    }
+
+    .pause-btn {
+      background: var(--card);
+      color: #2F4F3B;
+      border: 1px solid #B5CEBE;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .milestone-banner {
+      background: var(--accent-light);
+      border: 1px solid #E8C794;
+      color: #6F4917;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .celebration-box {
+      background: linear-gradient(135deg, #FFF8EC 0%, var(--primary-light) 100%);
+      border: 1px solid #E9C5B9;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .celebration-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 6px 0;
+    }
+
+    .summary-preview {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px dashed #DFB7AA;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text);
+      white-space: pre-line;
+      margin: 10px 0;
+    }
+
     /* Forms */
     .form-group {
       margin-bottom: 14px;
@@ -449,7 +575,7 @@
       background: var(--accent-light);
       padding: 10px 14px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       font-size: 0.88rem;
       font-weight: 600;
       color: #7D541E;
@@ -470,6 +596,77 @@
       font-size: 1.5rem;
       font-weight: 800;
       color: var(--primary);
+    }
+
+    /* Maschen-Post / Inspiration Cards */
+    .spotlight-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, var(--primary-light) 100%);
+      border: 1px solid #EBCBC1;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .spotlight-tag {
+      display: inline-block;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid #EBCBC1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .spotlight-text {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 14px 0;
+    }
+    .insta-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .fact-list-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .fact-list-item:last-child { border-bottom: none; }
+    .fact-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+    .fact-body {
+      font-size: 0.93rem;
+      line-height: 1.45;
+      color: var(--text);
     }
 
     /* Glossary Table */
@@ -531,6 +728,29 @@
       <button class="pill" onclick="setFilter('paused', this)">Pausiert</button>
       <button class="pill" onclick="setFilter('done', this)">Fertig</button>
     </div>
+
+    <div class="search-filter-box">
+      <input
+        type="text"
+        id="project-search"
+        class="search-input"
+        placeholder="🔍 Suche nach Projekt, Garn, Ort oder Notiz..."
+        oninput="renderProjectList()"
+      />
+      <div class="filter-selects">
+        <select id="filter-hook" onchange="renderProjectList()">
+          <option value="">🪝 Alle Nadeln</option>
+        </select>
+        <select id="filter-location" onchange="renderProjectList()">
+          <option value="">👜 Alle Orte</option>
+        </select>
+      </div>
+      <div class="filter-reset-row">
+        <span id="filter-count-label"></span>
+        <button type="button" class="text-btn" onclick="resetProjectFilters()">Filter zurücksetzen</button>
+      </div>
+    </div>
+
     <div id="project-list-container"></div>
     <button class="fab" onclick="openForm()">+ Neues Projekt</button>
   </main>
@@ -540,6 +760,37 @@
     <div class="wake-bar">
       <span>☀️ Bildschirm beim Häkeln anlassen</span>
       <input type="checkbox" id="wake-toggle" onchange="toggleWakeLock()" style="width:20px; height:20px; accent-color: var(--primary);">
+    </div>
+
+    <div class="pause-bar">
+      <span>🧘‍♀️ Hand müde oder gerade genug für heute?</span>
+      <button class="pause-btn" onclick="triggerPauseImpulse()">Ich brauche eine Pause</button>
+    </div>
+
+    <div id="pause-impulse-box" class="section-box hidden" style="background:#F3F8F5; border-color:#C8DDD0;">
+      <div class="section-title" style="color:#2F4F3B;">
+        <span>🌿 Kleiner Pausen-Impuls</span>
+        <button class="text-btn" onclick="hidePauseImpulse()">Ausblenden</button>
+      </div>
+      <div id="pause-impulse-text" style="font-size:0.95rem; line-height:1.45; margin-bottom:10px;"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="icon-btn" onclick="triggerPauseImpulse()" style="padding:7px 11px; font-size:0.82rem;">🎲 Noch eine Pause-Idee</button>
+        <button class="icon-btn" onclick="setCurrentProjectStatus('paused')" style="padding:7px 11px; font-size:0.82rem;">⏸️ Projekt auf „Pausiert“ setzen</button>
+      </div>
+    </div>
+
+    <div id="milestone-banner" class="milestone-banner hidden">
+      <span id="milestone-text"></span>
+      <button class="text-btn" onclick="hideMilestone()" style="color:#6F4917;">OK</button>
+    </div>
+
+    <div id="celebration-box" class="celebration-box hidden">
+      <div class="celebration-title">🎉 Geschafft – Projekt ist fertig!</div>
+      <div style="font-size:0.88rem; color:var(--text-muted);">Schön, dass es fertig geworden ist. Hier ist deine kleine Projekt-Zusammenfassung:</div>
+      <div class="summary-preview" id="summary-text"></div>
+      <button class="icon-btn" onclick="copyProjectSummary()" style="width:100%; justify-content:center; padding:10px;">
+        📋 Projekt-Zusammenfassung kopieren
+      </button>
     </div>
 
     <!-- Zähler Bereich -->
@@ -661,7 +912,45 @@
     </form>
   </main>
 
-  <!-- VIEW 4: SPICKZETTEL & BACKUP -->
+  <!-- VIEW 4: MASCHEN-POST (FAKTEN, TIPPS, WITZE, WERKSTATT & PAUSE) -->
+  <main id="view-post" class="container hidden">
+    <div class="filter-bar">
+      <button class="pill active" onclick="setFactFilter('all', this)">Alle</button>
+      <button class="pill" onclick="setFactFilter('werkstatt', this)">🧵 Werkstatt mellas_welt</button>
+      <button class="pill" onclick="setFactFilter('pause', this)">🧘‍♀️ Pause</button>
+      <button class="pill" onclick="setFactFilter('tipp', this)">💡 Tipps</button>
+      <button class="pill" onclick="setFactFilter('funfact', this)">🐑 Funfacts</button>
+      <button class="pill" onclick="setFactFilter('witz', this)">😄 Schmunzler</button>
+    </div>
+
+    <!-- Zufalls-Karte -->
+    <div class="spotlight-card">
+      <span class="spotlight-tag" id="spotlight-cat">✨ Maschen-Impuls</span>
+      <p class="spotlight-text" id="spotlight-text"></p>
+      <button class="icon-btn" onclick="nextFact()" style="width:100%; justify-content:center; padding:11px;">
+        🎲 Nächster Impuls
+      </button>
+    </div>
+
+    <!-- Instagram Brücke -->
+    <div class="insta-banner">
+      <div style="font-weight: 700; font-size: 1rem;">🧶 Mehr Häkel-Inspiration auf Instagram</div>
+      <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.45;">
+        Neugierig, was bei mir gerade auf der Nadel liegt? Schau auf <strong>@mellas_welt</strong> vorbei – dort teile ich fertige Amigurumis, Garnideen und Einblicke rund ums Handarbeiten.
+      </div>
+      <a class="insta-btn" href="https://www.instagram.com/mellas_welt/" target="_blank" rel="noopener">
+        📸 Zu @mellas_welt auf Instagram
+      </a>
+    </div>
+
+    <!-- Sammlung zum Stöbern -->
+    <div class="section-box">
+      <div class="section-title"><span>📚 Kleine Woll- & Maschen-Sammlung</span></div>
+      <div id="facts-list-container"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 5: SPICKZETTEL & BACKUP -->
   <main id="view-tools" class="container hidden">
     <div class="section-box">
       <div class="section-title"><span>📊 App-Nutzung</span></div>
@@ -727,13 +1016,93 @@
       <span class="nav-icon">🧶</span>
       <span>Projekte</span>
     </button>
+    <button class="nav-item" id="nav-post" onclick="switchTab('post')">
+      <span class="nav-icon">✨</span>
+      <span>Maschen-Post</span>
+    </button>
     <button class="nav-item" id="nav-tools" onclick="switchTab('tools')">
       <span class="nav-icon">📖</span>
-      <span>Spickzettel & Backup</span>
+      <span>Hilfen & Backup</span>
     </button>
   </nav>
 
   <script>
+    // --- MASCHEN-POST INHALTE ---
+    const MASCHEN_FACTS = [
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Ein Projekt muss nicht an einem Stück durchlaufen: Gerade bei kleinen Figuren oder Accessoires darf eine Runde auch einfach mal bis zum nächsten freien Moment warten.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Reste müssen nicht perfekt sortiert sein, bevor sie genutzt werden – oft entsteht aus ein paar übrig gebliebenen Knäueln erst die schönste Farbkombination.' },
+      { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Wenn sich beim Häkeln etwas verheddert oder zu stramm anfühlt, ist das kein Scheitern – meistens ist es nur ein Zeichen für eine kleine Verschnaufpause.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Die Hand wird müde oder der Kopf braucht Abstand? Leg die Nadel für 5 Minuten beiseite, trink ein Glas Wasser oder schau kurz aus dem Fenster.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Kurze Hand-Pause: Hände locker ausschütteln, Finger sanft spreizen und die Schultern einmal bewusst fallen lassen.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Wenn der Faden ständig zwirbelt: Knäuel kurz abwickeln, den Faden aushängen lassen und erst dann weitermachen.' },
+      { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Es muss heute nicht immer weitergehen. Manchmal reicht eine einzige saubere Runde – oder einfach eine Pause bis morgen.' },
+      { cat: 'tipp', label: '💡 Häkel-Tipp', text: 'Bei sehr dunklem Garn hilft ein heller Untergrund auf dem Schoß (z. B. ein weißes Tuch) – so siehst du jede einzelne Masche deutlich besser.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Häkeln lässt sich im Gegensatz zum Stricken kaum vollständig maschinell nachahmen: Echte Häkelmaschen entstehen bis heute fast immer durch Handarbeit.' },
+      { cat: 'witz', label: '😄 Schmunzler', text: '„Ich habe keinen Wollvorrat – ich betreibe ein gut sortiertes Textilmuseum für zukünftige Projekte.“' },
+      { cat: 'wissen', label: '🧵 Wissenswertes', text: 'Auf jeder Banderole steht eine Partienummer (Lot). Wenn du größere Stücke häkelst, kaufe am besten direkt genug Knäuel derselben Partie, damit es keine minimalen Farbunterschiede gibt.' },
+      { cat: 'tipp', label: '💡 Amigurumi-Tipp', text: 'Wenn du bei Amigurumis mit „Yarn Under“ (Faden von oben holen) statt „Yarn Over“ häkelst, werden die Maschen kleiner, kreuzförmiger und die Füllwatte blitzt kaum durch.' },
+      { cat: 'funfact', label: '🐑 Funfact', text: 'Schafwolle kann bis zu einem Drittel ihres eigenen Gewichts an Feuchtigkeit aufnehmen, ohne sich klamm anzufühlen – und bleibt trotzdem angenehm warm.' },
+      { cat: 'witz', label: '😄 Schmunzler', text: 'Nur noch eine Runde. Und danach noch eine. Plötzlich ist es 01:30 Uhr und der Teddy hat schon zwei Ohren.' },
+      { cat: 'wissen', label: '🧵 Wissenswertes', text: 'US- und UK-Häkelbegriffe heißen oft gleich, bedeuten aber etwas anderes: Ein „dc“ ist in US-Anleitungen eine feste Masche (fM), in UK-Anleitungen aber ein Stäbchen (Stb)!' }
+    ];
+
+    const PAUSE_IDEEN = [
+      'Mach 30 Sekunden Pause für deine Hände: Ausschütteln, Finger öffnen und kurz den Nacken lockern.',
+      'Stell die Nadel kurz ab, hol dir etwas zu trinken und atme einmal tief durch – kein Stress mit den Maschen.',
+      'Wenn der Faden verdreht ist: Das Knäuel kurz lockern und den Faden einmal aushängen lassen.',
+      'Jetzt reicht’s für den Moment? Das ist völlig okay. Du kannst das Projekt einfach zur Seite legen und später frisch weitermachen.',
+      'Steh kurz auf, streck dich einmal lang durch und komm nur dann zurück, wenn es sich noch gut anfühlt.'
+    ];
+
+    let currentFactFilter = 'all';
+    let currentFactIndex = Math.floor(Math.random() * MASCHEN_FACTS.length);
+    let lastSummaryText = '';
+
+    function setFactFilter(filter, btn) {
+      currentFactFilter = filter;
+      document.querySelectorAll('#view-post .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const pool = getFilteredFacts();
+      if (pool.length > 0) {
+        currentFactIndex = MASCHEN_FACTS.indexOf(pool[0]);
+      }
+      renderMaschenPost();
+    }
+
+    function getFilteredFacts() {
+      return MASCHEN_FACTS.filter(item => currentFactFilter === 'all' || item.cat === currentFactFilter);
+    }
+
+    function nextFact() {
+      const pool = getFilteredFacts();
+      if (pool.length === 0) return;
+      if (pool.length === 1) {
+        currentFactIndex = MASCHEN_FACTS.indexOf(pool[0]);
+      } else {
+        const currentItem = MASCHEN_FACTS[currentFactIndex];
+        const candidates = pool.filter(x => x !== currentItem);
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        currentFactIndex = MASCHEN_FACTS.indexOf(pick);
+      }
+      renderMaschenPost();
+    }
+
+    function renderMaschenPost() {
+      const pool = getFilteredFacts();
+      const activeItem = MASCHEN_FACTS[currentFactIndex] || pool[0] || MASCHEN_FACTS[0];
+
+      document.getElementById('spotlight-cat').innerText = activeItem.label;
+      document.getElementById('spotlight-text').innerText = activeItem.text;
+
+      const listEl = document.getElementById('facts-list-container');
+      listEl.innerHTML = pool.map(item => `
+        <div class="fact-list-item">
+          <div class="fact-cat">${escapeHtml(item.label)}</div>
+          <div class="fact-body">${escapeHtml(item.text)}</div>
+        </div>
+      `).join('');
+    }
+
     // --- DATEN-VERWALTUNG ---
     let projects = JSON.parse(localStorage.getItem('haekel_projekte_v1')) || [];
     let appOpenCount = parseInt(localStorage.getItem('haekel_app_opens_v1') || '0', 10);
@@ -741,7 +1110,6 @@
     let currentProjectId = null;
     let wakeLock = null;
 
-    // Beispielprojekt beim allerersten Start anlegen
     if (projects.length === 0 && !localStorage.getItem('haekel_initialized')) {
       const today = new Date().toISOString().split('T')[0];
       projects.push({
@@ -788,7 +1156,7 @@
 
     // --- NAVIGATION & VIEWS ---
     function showView(viewId) {
-      ['view-list', 'view-detail', 'view-form', 'view-tools'].forEach(id => {
+      ['view-list', 'view-detail', 'view-form', 'view-post', 'view-tools'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(viewId).classList.remove('hidden');
@@ -797,6 +1165,7 @@
 
     function switchTab(tab) {
       document.getElementById('nav-projects').classList.remove('active');
+      document.getElementById('nav-post').classList.remove('active');
       document.getElementById('nav-tools').classList.remove('active');
       document.getElementById('bottom-nav').classList.remove('hidden');
 
@@ -806,6 +1175,12 @@
         document.getElementById('header-actions').innerHTML = '';
         renderProjectList();
         showView('view-list');
+      } else if (tab === 'post') {
+        document.getElementById('nav-post').classList.add('active');
+        document.getElementById('header-title').innerText = '✨ Maschen-Post';
+        document.getElementById('header-actions').innerHTML = '';
+        renderMaschenPost();
+        showView('view-post');
       } else if (tab === 'tools') {
         document.getElementById('nav-tools').classList.add('active');
         document.getElementById('header-title').innerText = '📖 Hilfen & Backup';
@@ -815,10 +1190,46 @@
       }
     }
 
-    // --- PROJEKT-LISTE ---
+    // --- PROJEKT-LISTE & FILTER ---
+    function syncFilterDropdowns() {
+      const hookSelect = document.getElementById('filter-hook');
+      const locSelect = document.getElementById('filter-location');
+      if (!hookSelect || !locSelect) return;
+
+      const prevHook = hookSelect.value;
+      const prevLoc = locSelect.value;
+
+      const hooks = [...new Set(projects.map(p => (p.hook || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+      const locs = [...new Set(projects.map(p => (p.location || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+
+      hookSelect.innerHTML = '<option value="">🪝 Alle Nadeln</option>' + hooks.map(h =>
+        `<option value="${escapeHtml(h)}">🪝 ${escapeHtml(h)}</option>`
+      ).join('');
+      if (hooks.includes(prevHook)) hookSelect.value = prevHook;
+
+      locSelect.innerHTML = '<option value="">👜 Alle Orte</option>' + locs.map(l =>
+        `<option value="${escapeHtml(l)}">👜 ${escapeHtml(l)}</option>`
+      ).join('');
+      if (locs.includes(prevLoc)) locSelect.value = prevLoc;
+    }
+
+    function resetProjectFilters() {
+      currentFilter = 'all';
+      document.querySelectorAll('#view-list .pill').forEach((p, i) => {
+        p.classList.toggle('active', i === 0);
+      });
+      const searchEl = document.getElementById('project-search');
+      const hookEl = document.getElementById('filter-hook');
+      const locEl = document.getElementById('filter-location');
+      if (searchEl) searchEl.value = '';
+      if (hookEl) hookEl.value = '';
+      if (locEl) locEl.value = '';
+      renderProjectList();
+    }
+
     function setFilter(filter, btn) {
       currentFilter = filter;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#view-list .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       renderProjectList();
     }
@@ -841,14 +1252,43 @@
     }
 
     function renderProjectList() {
+      syncFilterDropdowns();
+
       const container = document.getElementById('project-list-container');
-      const filtered = projects.filter(p => currentFilter === 'all' || p.status === currentFilter);
+      const searchQuery = (document.getElementById('project-search')?.value || '').trim().toLowerCase();
+      const selectedHook = document.getElementById('filter-hook')?.value || '';
+      const selectedLocation = document.getElementById('filter-location')?.value || '';
+
+      const filtered = projects.filter(p => {
+        const matchStatus = currentFilter === 'all' || p.status === currentFilter;
+        const matchHook = !selectedHook || (p.hook || '').trim() === selectedHook;
+        const matchLoc = !selectedLocation || (p.location || '').trim() === selectedLocation;
+
+        const haystack = [
+          p.name,
+          p.location,
+          p.hook,
+          p.yarn,
+          p.pattern,
+          p.notes
+        ].filter(Boolean).join(' ').toLowerCase();
+
+        const matchSearch = !searchQuery || haystack.includes(searchQuery);
+        return matchStatus && matchHook && matchLoc && matchSearch;
+      });
+
+      const countLabel = document.getElementById('filter-count-label');
+      if (countLabel) {
+        countLabel.innerText = filtered.length === projects.length
+          ? `${projects.length} ${projects.length === 1 ? 'Projekt' : 'Projekte'}`
+          : `${filtered.length} von ${projects.length} Projekten`;
+      }
 
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
             <span>🧺</span>
-            <p>Hier liegt gerade noch nichts.<br>Tippe unten auf <strong>+ Neues Projekt</strong>!</p>
+            <p>Kein passendes Projekt gefunden.<br>Passe den Filter an oder tippe auf <strong>+ Neues Projekt</strong>!</p>
           </div>`;
         return;
       }
@@ -873,16 +1313,20 @@
               ${p.hook ? `<span>🪝 ${escapeHtml(p.hook)}</span>` : ''}
               ${p.startDate ? `<span>📅 ${formatDate(p.startDate)} ${daysInfo ? `(${daysInfo})` : ''}</span>` : ''}
             </div>
+            ${p.yarn ? `<div class="card-yarn-hint">🧶 ${escapeHtml(p.yarn)}</div>` : ''}
           </div>
         `;
       }).join('');
     }
 
-    // --- DETAIL-ANSICHT & ZÄHLER ---
+    // --- DETAIL-ANSICHT, PAUSE, MEILENSTEINE & ZUSAMMENFASSUNG ---
     function openDetail(id) {
       currentProjectId = id;
       const p = projects.find(x => x.id === id);
       if (!p) return;
+
+      hideMilestone();
+      hidePauseImpulse();
 
       document.getElementById('bottom-nav').classList.add('hidden');
       document.getElementById('header-title').innerText = p.name;
@@ -891,7 +1335,6 @@
         <button class="icon-btn" onclick="switchTab('list')">← Zurück</button>
       `;
 
-      // Felder füllen
       document.getElementById('det-location').innerText = p.location || 'Kein Ort eingetragen';
       document.getElementById('det-start').innerText = formatDate(p.startDate);
 
@@ -900,7 +1343,6 @@
       if (daysTxt) endDisplay += ` (${daysTxt})`;
       document.getElementById('det-end').innerText = endDisplay;
 
-      // Anleitung + Link
       const patEl = document.getElementById('det-pattern');
       patEl.innerHTML = escapeHtml(p.pattern || '—');
       if (p.url) {
@@ -911,8 +1353,79 @@
       document.getElementById('det-yarn').innerText = p.yarn || '—';
       document.getElementById('det-notes').innerText = p.notes || '—';
 
+      renderCelebrationBox(p);
       renderCounters(p);
       showView('view-detail');
+    }
+
+    function renderCelebrationBox(p) {
+      const box = document.getElementById('celebration-box');
+      if (p.status !== 'done') {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const daysTxt = getDaysText(p.startDate, p.endDate) || '—';
+      const countersSummary = (p.counters || []).map(c => `${c.name}: ${c.count}`).join(', ') || '—';
+      const lines = [
+        `Projekt: ${p.name}`,
+        `Status: Fertiggestellt (${daysTxt})`,
+        p.hook ? `Nadel: ${p.hook}` : '',
+        p.yarn ? `Garn: ${p.yarn}` : '',
+        `Zähler: ${countersSummary}`
+      ].filter(Boolean);
+
+      lastSummaryText = lines.join('\n');
+      document.getElementById('summary-text').innerText = lastSummaryText;
+      box.classList.remove('hidden');
+    }
+
+    function copyProjectSummary() {
+      if (!lastSummaryText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryText).then(() => {
+          alert('Projekt-Zusammenfassung kopiert!');
+        }).catch(() => {
+          prompt('Zusammenfassung zum Kopieren:', lastSummaryText);
+        });
+      } else {
+        prompt('Zusammenfassung zum Kopieren:', lastSummaryText);
+      }
+    }
+
+    function triggerPauseImpulse() {
+      const pick = PAUSE_IDEEN[Math.floor(Math.random() * PAUSE_IDEEN.length)];
+      document.getElementById('pause-impulse-text').innerText = pick;
+      document.getElementById('pause-impulse-box').classList.remove('hidden');
+    }
+
+    function hidePauseImpulse() {
+      document.getElementById('pause-impulse-box').classList.add('hidden');
+    }
+
+    function setCurrentProjectStatus(newStatus) {
+      const p = projects.find(x => x.id === currentProjectId);
+      if (!p) return;
+      p.status = newStatus;
+      saveToStorage();
+      openDetail(p.id);
+    }
+
+    function showMilestone(counterName, count) {
+      const banner = document.getElementById('milestone-banner');
+      const textEl = document.getElementById('milestone-text');
+      let cheer = `🎊 Stark! ${count} bei „${counterName}“ erreicht – weiter so!`;
+      if (count % 50 === 0) {
+        cheer = `🏆 Mega-Meilenstein: ${count} bei „${counterName}“! Richtig stark durchgehalten!`;
+      } else if (count % 25 === 0) {
+        cheer = `✨ Klasse: ${count} bei „${counterName}“ geschafft!`;
+      }
+      textEl.innerText = cheer;
+      banner.classList.remove('hidden');
+    }
+
+    function hideMilestone() {
+      document.getElementById('milestone-banner').classList.add('hidden');
     }
 
     function renderCounters(p) {
@@ -952,8 +1465,18 @@
     function updateCounter(idx, delta) {
       const p = projects.find(x => x.id === currentProjectId);
       if (!p) return;
-      p.counters[idx].count = Math.max(0, p.counters[idx].count + delta);
+      const counter = p.counters[idx];
+      const nextVal = Math.max(0, counter.count + delta);
+      counter.count = nextVal;
       saveToStorage();
+
+      if (delta > 0 && nextVal > 0 && nextVal % 10 === 0) {
+        showMilestone(counter.name, nextVal);
+      }
+
+      if (p.status === 'done') {
+        renderCelebrationBox(p);
+      }
       renderCounters(p);
     }
 
@@ -1034,13 +1557,19 @@
     function saveProject(e) {
       e.preventDefault();
       const id = document.getElementById('form-id').value;
+      const statusVal = document.getElementById('form-status').value;
+      const endDateRaw = document.getElementById('form-end').value;
+      const resolvedEndDate = (statusVal === 'done' && !endDateRaw)
+        ? new Date().toISOString().split('T')[0]
+        : endDateRaw;
+
       const data = {
         name: document.getElementById('form-name').value.trim(),
-        status: document.getElementById('form-status').value,
+        status: statusVal,
         hook: document.getElementById('form-hook').value.trim(),
         location: document.getElementById('form-location').value.trim(),
         startDate: document.getElementById('form-start').value,
-        endDate: document.getElementById('form-end').value,
+        endDate: resolvedEndDate,
         pattern: document.getElementById('form-pattern').value.trim(),
         url: document.getElementById('form-url').value.trim(),
         yarn: document.getElementById('form-yarn').value.trim(),
@@ -1163,4 +1692,4 @@
   <script data-goatcounter="https://mellaswelt.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>
-  </html>
+                                                      </html>
