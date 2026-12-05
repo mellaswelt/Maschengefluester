@@ -4,25 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FAF6F0" />
+  <meta name="color-scheme" content="light" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>MaschenGeflüster – Häkel-Begleiter</title>
   <style>
     :root {
+      color-scheme: light;
       --bg: #FAF6F0;
       --card: #FFFFFF;
-      --primary: #C86D51;      /* Warmes Terrakotta */
-      --primary-dark: #A8553C;
-      --primary-light: #F7E8E3;
-      --secondary: #6B8E78;    /* Sanftes Salbeigrün */
-      --secondary-light: #E6EFE9;
-      --accent: #D9A05B;       /* Warmes Honiggelb */
-      --accent-light: #FBF2E4;
+      --soft: #F5EFE7;
+      --primary: #C46A4E;
+      --primary-dark: #9E4F37;
+      --primary-light: #FBF0EC;
+      --secondary: #688A75;
+      --secondary-light: #EBF3EE;
+      --accent: #D49B54;
+      --accent-light: #FDF5E8;
       --text: #332D29;
-      --text-muted: #7A7067;
-      --border: #EAE0D5;
-      --danger: #D14949;
-      --shadow: 0 4px 14px rgba(51, 45, 41, 0.06);
+      --text-muted: #7C7269;
+      --border: #E8DDD0;
+      --danger: #C84B4B;
+      --shadow: 0 2px 10px rgba(51, 45, 41, 0.045);
       --radius: 16px;
     }
 
@@ -37,27 +40,30 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 85px;
+      padding-bottom: 88px;
+      line-height: 1.45;
     }
 
     /* Header */
     header {
-      background-color: var(--bg);
-      padding: 16px 18px 10px;
+      background-color: rgba(250, 246, 240, 0.94);
+      padding: 14px 18px 12px;
       position: sticky;
       top: 0;
       z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(234, 224, 213, 0.6);
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
       backdrop-filter: blur(8px);
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.35rem;
-      color: var(--primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -69,17 +75,17 @@
       color: var(--text);
       border-radius: 12px;
       padding: 8px 12px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      box-shadow: 0 1px 4px rgba(51, 45, 41, 0.04);
     }
 
     .icon-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     /* Container */
@@ -92,21 +98,21 @@
     /* Filter Pills */
     .filter-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
     .filter-bar::-webkit-scrollbar { display: none; }
 
     .pill {
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 20px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -114,7 +120,7 @@
 
     .pill.active {
       background: var(--primary);
-      color: white;
+      color: #FFFFFF;
       border-color: var(--primary);
     }
 
@@ -123,7 +129,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 14px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
@@ -132,9 +138,9 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--text);
     }
     .stats-grid {
       display: grid;
@@ -142,27 +148,26 @@
       gap: 8px;
     }
     .stat-tile {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--soft);
       border-radius: 12px;
-      padding: 9px 8px;
+      padding: 10px 8px;
       text-align: center;
     }
     .stat-num {
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--primary-dark);
       line-height: 1.15;
     }
     .stat-lbl {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       font-weight: 600;
     }
     .stats-sub {
-      margin-top: 9px;
-      font-size: 0.8rem;
+      margin-top: 10px;
+      font-size: 0.78rem;
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
@@ -187,34 +192,28 @@
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--bg);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text);
-    }
-    .filter-selects {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
     }
     .filter-selects-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
-    .filter-selects select,
     .filter-selects-3 select {
       width: 100%;
-      padding: 8px 9px;
+      padding: 8px 7px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text);
     }
     .filter-reset-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -223,7 +222,7 @@
       background: var(--card);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
       cursor: pointer;
@@ -239,51 +238,50 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       margin: 0;
       color: var(--text);
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 12px;
       white-space: nowrap;
     }
-    .badge-active { background: var(--secondary-light); color: var(--secondary); }
-    .badge-paused { background: var(--accent-light); color: #B37B34; }
-    .badge-done { background: var(--primary-light); color: var(--primary); }
+    .badge-active { background: var(--secondary-light); color: #3D634B; }
+    .badge-paused { background: var(--accent-light); color: #8A5B1F; }
+    .badge-done { background: var(--primary-light); color: var(--primary-dark); }
 
     .fit-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--accent-light);
-      color: #6F4917;
-      padding: 5px 10px;
+      color: #7A5019;
+      padding: 4px 10px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .location-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #F4EFEA;
+      background: var(--soft);
       color: var(--text);
       padding: 6px 10px;
       border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-top: 6px;
+      font-size: 0.83rem;
+      margin-top: 8px;
       width: 100%;
     }
 
@@ -292,15 +290,15 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 10px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .card-yarn-hint {
       margin-top: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      background: #FAF6F0;
+      background: var(--bg);
       padding: 6px 10px;
       border-radius: 9px;
       white-space: nowrap;
@@ -312,22 +310,22 @@
     .fab {
       position: fixed;
       bottom: 82px;
-      right: 20px;
+      right: 18px;
       background: var(--primary);
-      color: white;
+      color: #FFFFFF;
       border: none;
       border-radius: 50px;
-      padding: 14px 22px;
-      font-size: 1rem;
+      padding: 13px 20px;
+      font-size: 0.95rem;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(200, 109, 81, 0.4);
+      box-shadow: 0 6px 18px rgba(196, 106, 78, 0.35);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       z-index: 15;
     }
-    .fab:active { transform: scale(0.95); }
+    .fab:active { transform: scale(0.96); }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -347,22 +345,22 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       flex: 1;
     }
 
     .nav-item.active {
-      color: var(--primary);
+      color: var(--primary-dark);
     }
 
     .nav-icon {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
     }
 
     /* Detail View & Counters */
@@ -376,15 +374,20 @@
     }
 
     .section-title {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin: 0 0 12px 0;
+      font-size: 0.92rem;
       font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: -4px 0 12px 0;
     }
 
     .counter-card {
@@ -404,11 +407,11 @@
 
     .counter-name {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .counter-target {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       background: var(--card);
       padding: 3px 8px;
@@ -424,13 +427,13 @@
     }
 
     .btn-minus {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -441,33 +444,32 @@
     }
 
     .counter-number {
-      font-size: 2.4rem;
+      font-size: 2.3rem;
       font-weight: 800;
       line-height: 1;
       color: var(--text);
     }
 
     .counter-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
     .btn-plus {
-      width: 96px;
-      height: 64px;
+      width: 92px;
+      height: 60px;
       border-radius: 16px;
       border: none;
       background: var(--secondary);
-      color: white;
-      font-size: 1.8rem;
+      color: #FFFFFF;
+      font-size: 1.7rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(107, 142, 120, 0.35);
     }
 
     .btn-plus:active, .btn-minus:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
     .counter-footer {
@@ -481,7 +483,7 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-decoration: underline;
       cursor: pointer;
       padding: 2px 4px;
@@ -494,19 +496,19 @@
     }
     .info-row:last-child { border-bottom: none; }
     .info-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       font-weight: 600;
       margin-bottom: 2px;
     }
     .info-val {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
     }
     .info-val a {
-      color: var(--primary);
+      color: var(--primary-dark);
       font-weight: 600;
     }
 
@@ -517,22 +519,21 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--secondary-light);
-      border: 1px solid #C8DDD0;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 12px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: #2F4F3B;
+      color: #355441;
     }
 
     .pause-btn {
       background: var(--card);
-      color: #2F4F3B;
-      border: 1px solid #B5CEBE;
+      color: #355441;
+      border: 1px solid #C8DDD0;
       border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.84rem;
+      padding: 6px 11px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -540,12 +541,12 @@
 
     .milestone-banner {
       background: var(--accent-light);
-      border: 1px solid #E8C794;
+      border: 1px solid #EBD0A4;
       color: #6F4917;
       border-radius: 12px;
       padding: 11px 14px;
       margin-bottom: 12px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
@@ -554,8 +555,8 @@
     }
 
     .celebration-box {
-      background: linear-gradient(135deg, #FFF8EC 0%, var(--primary-light) 100%);
-      border: 1px solid #E9C5B9;
+      background: var(--primary-light);
+      border: 1px solid #EBD0C6;
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
@@ -570,12 +571,11 @@
     }
 
     .summary-preview {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px dashed #DFB7AA;
+      background: var(--card);
+      border: 1px dashed #DFC2B8;
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.86rem;
-      line-height: 1.45;
+      font-size: 0.82rem;
       color: var(--text);
       white-space: pre-line;
       margin: 10px 0;
@@ -584,34 +584,33 @@
     .celebration-share-note {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px dashed rgba(168, 85, 60, 0.25);
-      font-size: 0.86rem;
-      line-height: 1.45;
+      border-top: 1px solid rgba(158, 79, 55, 0.16);
+      font-size: 0.82rem;
       color: var(--text);
     }
 
     /* Forms */
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 5px;
       color: var(--text);
     }
     input[type="text"], input[type="date"], input[type="url"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
-      font-size: 1rem;
+      font-size: 0.94rem;
       color: var(--text);
     }
     textarea {
-      min-height: 80px;
+      min-height: 76px;
       resize: vertical;
     }
     .row-2 {
@@ -622,12 +621,12 @@
 
     .btn-primary {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 14px;
       border: none;
       background: var(--primary);
-      color: white;
-      font-size: 1rem;
+      color: #FFFFFF;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       margin-top: 6px;
@@ -637,10 +636,10 @@
       width: 100%;
       padding: 12px;
       border-radius: 14px;
-      border: 1px solid #F3C6C6;
-      background: #FFF5F5;
+      border: 1px solid #F1C8C8;
+      background: #FFF6F6;
       color: var(--danger);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       margin-top: 14px;
@@ -651,19 +650,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--accent-light);
+      background: var(--soft);
       padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 10px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: #7D541E;
+      color: var(--text);
     }
 
-    /* Maschen-Post Impulskarte, Eigene Grafik & Mitmach-Karte */
+    /* Maschen-Post Impulskarte (groß & ruhig) */
     .spotlight-card {
-      background: linear-gradient(135deg, #FFFDF9 0%, var(--primary-light) 100%);
-      border: 1px solid #EBCBC1;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 18px;
       margin-bottom: 14px;
@@ -671,24 +670,23 @@
     }
     .spotlight-tag {
       display: inline-block;
-      background: var(--card);
+      background: var(--primary-light);
       color: var(--primary-dark);
-      border: 1px solid #EBCBC1;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 11px;
       border-radius: 20px;
       margin-bottom: 12px;
     }
     .spotlight-text {
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       line-height: 1.55;
       font-weight: 600;
       color: var(--text);
       margin: 0 0 10px 0;
     }
     .spotlight-author {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 600;
       margin-bottom: 14px;
@@ -699,62 +697,64 @@
       gap: 8px;
     }
 
+    /* Grafik-Vorschau (3 helle/warme Stile) */
     .quote-graphic-preview {
       border-radius: 16px;
-      padding: 24px 20px;
+      padding: 24px 18px;
       margin: 10px 0 12px;
-      border: 1px solid rgba(51, 45, 41, 0.08);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 205px;
+      min-height: 190px;
       text-align: center;
     }
     .theme-cream {
-      background: linear-gradient(145deg, #FFFDF9 0%, #F4ECE1 100%);
+      background: #FFFDF9;
       color: #332D29;
     }
     .theme-terracotta {
-      background: linear-gradient(145deg, #C86D51 0%, #A8553C 100%);
-      color: #FFFFFF;
+      background: #FBF0EC;
+      color: #332D29;
+      border-color: #E8C9BE;
     }
     .theme-sage {
-      background: linear-gradient(145deg, #6B8E78 0%, #50705C 100%);
-      color: #FFFFFF;
+      background: #EEF5F0;
+      color: #2E3F34;
+      border-color: #C8DDD0;
     }
     .quote-graphic-sticker {
-      font-size: 2rem;
+      font-size: 1.7rem;
       line-height: 1.1;
       margin-bottom: 6px;
     }
     .quote-graphic-body {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.48;
       white-space: pre-line;
-      margin: 4px 0 16px;
+      margin: 4px 0 14px;
     }
     .quote-graphic-footer {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      opacity: 0.85;
+      color: var(--text-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .theme-picker {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
     }
     .theme-btn {
       flex: 1;
-      padding: 8px 10px;
+      padding: 7px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
@@ -765,32 +765,33 @@
       color: var(--primary-dark);
     }
 
-    /* Emoji- & Deko-Leiste */
+    /* Kompakte Emoji- & Deko-Zeilen */
     .deco-section-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .emoji-strip {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
       margin-bottom: 10px;
+      scrollbar-width: none;
     }
+    .emoji-strip::-webkit-scrollbar { display: none; }
     .emoji-chip {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 1.05rem;
+      padding: 6px 9px;
+      font-size: 0.95rem;
       cursor: pointer;
       color: var(--text);
       font-weight: 600;
       line-height: 1;
-    }
-    .emoji-chip:active {
-      transform: scale(0.94);
+      flex-shrink: 0;
     }
     .emoji-chip.active {
       background: var(--primary-light);
@@ -802,34 +803,34 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 10px;
       cursor: pointer;
     }
     .check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--primary);
     }
 
     .saved-quotes-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       margin-top: 12px;
     }
     .saved-quote-item {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
+      gap: 8px;
+      font-size: 0.84rem;
     }
     .saved-quote-text {
       flex: 1;
@@ -841,29 +842,30 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .community-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-top: 2px;
     }
     .insta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--primary);
-      color: white;
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 11px 14px;
+      font-size: 0.84rem;
+      padding: 10px 12px;
       border-radius: 12px;
       text-align: center;
     }
@@ -872,40 +874,41 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
     th, td {
       text-align: left;
-      padding: 10px 8px;
+      padding: 9px 8px;
       border-bottom: 1px solid var(--border);
     }
     th {
       color: var(--text-muted);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
     .credit-box {
       text-align: center;
       padding: 14px 12px;
       margin-top: 6px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
     .credit-box a {
-      color: var(--primary);
+      color: var(--primary-dark);
       font-weight: 700;
       text-decoration: none;
     }
 
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 20px;
       color: var(--text-muted);
+      font-size: 0.9rem;
     }
     .empty-state span {
-      font-size: 3rem;
+      font-size: 2.6rem;
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hidden { display: none !important; }
@@ -932,7 +935,7 @@
     <div class="stats-card" id="stats-card">
       <div class="stats-header">
         <span>📊 Dein Maschen-Überblick</span>
-        <span id="stats-done-pill" style="color:var(--primary-dark);"></span>
+        <span id="stats-done-pill" style="color:var(--primary-dark); font-size:0.78rem;"></span>
       </div>
       <div class="stats-grid">
         <div class="stat-tile">
@@ -961,21 +964,21 @@
       />
       <div class="filter-selects-3">
         <select id="filter-fit" onchange="renderProjectList()">
-          <option value="">🕒 Wann passend?</option>
+          <option value="">🕒 Moment</option>
           <option value="quick">⚡ Zwischendurch</option>
           <option value="calm">🛋️ Ruhige Abende</option>
           <option value="on-the-go">👜 Unterwegs</option>
         </select>
         <select id="filter-hook" onchange="renderProjectList()">
-          <option value="">🪝 Alle Nadeln</option>
+          <option value="">🪝 Nadeln</option>
         </select>
         <select id="filter-location" onchange="renderProjectList()">
-          <option value="">👜 Alle Orte</option>
+          <option value="">👜 Orte</option>
         </select>
       </div>
       <div class="filter-reset-row">
         <span id="filter-count-label"></span>
-        <button type="button" class="text-btn" onclick="resetProjectFilters()">Filter zurücksetzen</button>
+        <button type="button" class="text-btn" onclick="resetProjectFilters()">Zurücksetzen</button>
       </div>
     </div>
 
@@ -987,23 +990,23 @@
   <main id="view-detail" class="container hidden">
     <div class="wake-bar">
       <span>☀️ Bildschirm beim Häkeln anlassen</span>
-      <input type="checkbox" id="wake-toggle" onchange="toggleWakeLock()" style="width:20px; height:20px; accent-color: var(--primary);">
+      <input type="checkbox" id="wake-toggle" onchange="toggleWakeLock()" style="width:19px; height:19px; accent-color: var(--primary);">
     </div>
 
     <div class="pause-bar">
-      <span>🧘‍♀️ Hand müde oder gerade genug für heute?</span>
-      <button class="pause-btn" onclick="triggerPauseImpulse()">Ich brauche eine Pause</button>
+      <span>🧘‍♀️ Hand müde oder gerade genug?</span>
+      <button class="pause-btn" onclick="triggerPauseImpulse()">Kleine Pause</button>
     </div>
 
-    <div id="pause-impulse-box" class="section-box hidden" style="background:#F3F8F5; border-color:#C8DDD0;">
-      <div class="section-title" style="color:#2F4F3B;">
-        <span>🌿 Kleiner Pausen-Impuls</span>
-        <button class="text-btn" onclick="hidePauseImpulse()">Ausblenden</button>
+    <div id="pause-impulse-box" class="section-box hidden" style="background:var(--secondary-light); border-color:#C8DDD0;">
+      <div class="section-title" style="color:#355441;">
+        <span>🌿 Pausen-Impuls</span>
+        <button class="text-btn" onclick="hidePauseImpulse()">Schließen</button>
       </div>
-      <div id="pause-impulse-text" style="font-size:0.95rem; line-height:1.45; margin-bottom:10px;"></div>
+      <div id="pause-impulse-text" style="font-size:0.92rem; margin-bottom:10px;"></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="icon-btn" onclick="triggerPauseImpulse()" style="padding:7px 11px; font-size:0.82rem;">🎲 Noch eine Pause-Idee</button>
-        <button class="icon-btn" onclick="setCurrentProjectStatus('paused')" style="padding:7px 11px; font-size:0.82rem;">⏸️ Projekt auf „Pausiert“ setzen</button>
+        <button class="icon-btn" onclick="triggerPauseImpulse()" style="padding:7px 11px; font-size:0.8rem;">🎲 Nächste Idee</button>
+        <button class="icon-btn" onclick="setCurrentProjectStatus('paused')" style="padding:7px 11px; font-size:0.8rem;">⏸️ Auf „Pausiert“</button>
       </div>
     </div>
 
@@ -1014,16 +1017,16 @@
 
     <div id="celebration-box" class="celebration-box hidden">
       <div class="celebration-title">🎉 Geschafft – Projekt ist fertig!</div>
-      <div style="font-size:0.88rem; color:var(--text-muted);">Schön, dass es fertig geworden ist. Hier ist deine kleine Projekt-Zusammenfassung:</div>
+      <div class="section-sub">Schön, dass es fertig geworden ist. Hier ist deine kleine Zusammenfassung:</div>
       <div class="summary-preview" id="summary-text"></div>
       <button class="icon-btn" onclick="copyProjectSummary()" style="width:100%; justify-content:center; padding:10px;">
-        📋 Projekt-Zusammenfassung kopieren
+        📋 Zusammenfassung kopieren
       </button>
       <div class="celebration-share-note">
-        ✨ <strong>Magst du dein fertiges Werk zeigen?</strong> Teil dein Ergebnis gern auf Instagram oder in deinem Status und markiere <strong>@mellas_welt</strong> – ich freue mich immer sehr über Maschen-Post aus der Community!
+        ✨ Magst du dein Werk auf Instagram zeigen? Markiere gern <strong>@mellas_welt</strong>.
         <div style="margin-top:8px;">
-          <button class="icon-btn" onclick="shareFinishedProjectPrompt()" style="width:100%; justify-content:center; padding:9px; font-size:0.86rem; background:var(--accent-light); border-color:#E8C794; color:#6F4917;">
-            📸 Werk-Caption mit @mellas_welt teilen / kopieren
+          <button class="icon-btn" onclick="shareFinishedProjectPrompt()" style="width:100%; justify-content:center; padding:9px; font-size:0.82rem; background:var(--card);">
+            📸 Werk-Caption kopieren
           </button>
         </div>
       </div>
@@ -1033,29 +1036,29 @@
     <div class="section-box">
       <div class="section-title">
         <span>🔢 Reihen- & Rundenzähler</span>
-        <button class="icon-btn" onclick="addCounterPrompt()" style="padding: 5px 10px; font-size: 0.8rem;">+ Zähler</button>
+        <button class="icon-btn" onclick="addCounterPrompt()" style="padding: 5px 10px; font-size: 0.78rem;">+ Zähler</button>
       </div>
       <div id="counters-container"></div>
     </div>
 
     <!-- Lagerort, Passender Moment & Zeitraum -->
-    <div class="section-box" style="background: #FFFDF9;">
-      <div class="section-title"><span>👜 Passender Moment, Ort & Zeitraum</span></div>
+    <div class="section-box">
+      <div class="section-title"><span>👜 Moment, Ort & Zeitraum</span></div>
       <div class="info-row">
         <div class="info-label">Wann lohnt sich dieses Projekt?</div>
-        <div class="info-val" id="det-fit" style="font-weight: 700; color: #6F4917;"></div>
+        <div class="info-val" id="det-fit" style="font-weight: 700; color: var(--primary-dark);"></div>
       </div>
       <div class="info-row">
-        <div class="info-label">Wo liegt das Projekt? (Beutel / Korb)</div>
-        <div class="info-val" id="det-location" style="font-weight: 700; color: var(--primary-dark);"></div>
+        <div class="info-label">Wo liegt es? (Beutel / Korb)</div>
+        <div class="info-val" id="det-location" style="font-weight: 600;"></div>
       </div>
-      <div class="row-2" style="margin-top: 6px;">
+      <div class="row-2" style="margin-top: 4px;">
         <div class="info-row" style="border:none;">
           <div class="info-label">Gestartet am</div>
           <div class="info-val" id="det-start"></div>
         </div>
         <div class="info-row" style="border:none;">
-          <div class="info-label">Fertiggestellt / Dauer</div>
+          <div class="info-label">Fertig / Dauer</div>
           <div class="info-val" id="det-end"></div>
         </div>
       </div>
@@ -1073,11 +1076,11 @@
         <div class="info-val" id="det-hook"></div>
       </div>
       <div class="info-row">
-        <div class="info-label">Wolle & Garn (Marke, Farbe, Verbrauch)</div>
+        <div class="info-label">Wolle & Garn</div>
         <div class="info-val" id="det-yarn"></div>
       </div>
       <div class="info-row">
-        <div class="info-label">Zubehör & Persönliche Notizen</div>
+        <div class="info-label">Zubehör & Notizen</div>
         <div class="info-val" id="det-notes"></div>
       </div>
     </div>
@@ -1162,12 +1165,12 @@
     </form>
   </main>
 
-  <!-- VIEW 4: MASCHEN-POST (IMPULSFRAGEN, EIGENE GRAFIK & MITMACH-ANREIZ) -->
+  <!-- VIEW 4: MASCHEN-POST -->
   <main id="view-post" class="container hidden">
     <div class="filter-bar" id="post-filter-bar">
       <button class="pill active" onclick="setFactFilter('all', this)">Alle</button>
-      <button class="pill" onclick="setFactFilter('fragen', this)">🤔 Impulsfragen</button>
-      <button class="pill" onclick="setFactFilter('werkstatt', this)">🧵 Werkstatt mellas_welt</button>
+      <button class="pill" onclick="setFactFilter('fragen', this)">🤔 Fragen</button>
+      <button class="pill" onclick="setFactFilter('werkstatt', this)">🧵 Werkstatt</button>
       <button class="pill" onclick="setFactFilter('community', this)">💛 Community</button>
       <button class="pill" onclick="setFactFilter('pause', this)">🧘‍♀️ Pause</button>
       <button class="pill" onclick="setFactFilter('tipp', this)">💡 Tipps</button>
@@ -1176,7 +1179,7 @@
       <button class="pill" onclick="setFactFilter('mine', this)">✍️ Meine</button>
     </div>
 
-    <!-- Zufalls-Impulskarte -->
+    <!-- Haupt-Impulskarte -->
     <div class="spotlight-card">
       <span class="spotlight-tag" id="spotlight-cat">✨ Maschen-Impuls</span>
       <p class="spotlight-text" id="spotlight-text"></p>
@@ -1185,104 +1188,108 @@
         <button class="icon-btn" onclick="nextFact()" style="justify-content:center; padding:11px;">
           🎲 Nächster Impuls
         </button>
-        <button class="icon-btn" onclick="shareCurrentFact()" style="justify-content:center; padding:11px 14px; background:var(--accent-light); border-color:#E8C794; color:#6F4917;">
+        <button class="icon-btn" onclick="shareCurrentFact()" style="justify-content:center; padding:11px 14px; background:var(--primary-light); border-color:#E8C9BE; color:var(--primary-dark);">
           📤 Teilen
         </button>
       </div>
     </div>
 
-    <!-- Eigene Sprüche, Gedanken & Witze als Grafik teilen -->
+    <!-- Eigener Spruch & Grafik (aufklappbar für mehr Ruhe) -->
     <div class="section-box">
       <div class="section-title">
         <span>✍️ Eigener Spruch & Grafik</span>
-        <button type="button" class="text-btn" onclick="useCurrentImpulseAsDraft()">Impuls übernehmen</button>
+        <button type="button" class="text-btn" id="toggle-studio-btn" onclick="toggleQuoteStudio()">Ausklappen</button>
       </div>
-      <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px; line-height:1.45;">
-        Schreib deinen eigenen Spruch, Gedanken, Witz oder eine Antwort auf eine Impulsfrage – merke ihn dir für deine Karten oder schlage ihn für die Maschen-Post vor.
-      </div>
+      <div class="section-sub">Schreib einen eigenen Spruch, merk ihn dir für deine Karten oder schlag ihn für die Maschen-Post vor.</div>
 
-      <div class="form-group" style="margin-bottom:8px;">
-        <textarea id="custom-quote-input" oninput="renderCustomQuotePreview()" placeholder="Dein eigener Gedanke, Spruch oder Witz..."></textarea>
-      </div>
-
-      <div class="deco-section-label">✨ Emoji direkt in den Text einfügen:</div>
-      <div class="emoji-strip">
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🧶')">🧶</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('✨')">✨</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🤍')">🤍</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🌿')">🌿</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('☕')">☕</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🧸')">🧸</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('😄')">😄</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🌸')">🌸</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🪡')">🪡</button>
-        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🐑')">🐑</button>
-      </div>
-
-      <div class="deco-section-label">🎨 Deko-Symbol oben auf der Grafik:</div>
-      <div class="emoji-strip" id="sticker-picker">
-        <button type="button" class="emoji-chip active" data-sticker="🧶" onclick="setQuoteSticker('🧶', this)">🧶</button>
-        <button type="button" class="emoji-chip" data-sticker="✨" onclick="setQuoteSticker('✨', this)">✨</button>
-        <button type="button" class="emoji-chip" data-sticker="🌿" onclick="setQuoteSticker('🌿', this)">🌿</button>
-        <button type="button" class="emoji-chip" data-sticker="☕" onclick="setQuoteSticker('☕', this)">☕</button>
-        <button type="button" class="emoji-chip" data-sticker="🤍" onclick="setQuoteSticker('🤍', this)">🤍</button>
-        <button type="button" class="emoji-chip" data-sticker="🧸" onclick="setQuoteSticker('🧸', this)">🧸</button>
-        <button type="button" class="emoji-chip" data-sticker="🌸" onclick="setQuoteSticker('🌸', this)">🌸</button>
-        <button type="button" class="emoji-chip" data-sticker="🐑" onclick="setQuoteSticker('🐑', this)">🐑</button>
-        <button type="button" class="emoji-chip" data-sticker="" onclick="setQuoteSticker('', this)" style="font-size:0.78rem;">Ohne</button>
-      </div>
-
-      <div class="theme-picker">
-        <button type="button" id="theme-btn-cream" class="theme-btn active" onclick="setQuoteTheme('cream')">🕯️ Creme</button>
-        <button type="button" id="theme-btn-terracotta" class="theme-btn" onclick="setQuoteTheme('terracotta')">🧶 Terrakotta</button>
-        <button type="button" id="theme-btn-sage" class="theme-btn" onclick="setQuoteTheme('sage')">🌿 Salbei</button>
-      </div>
-
-      <div id="quote-graphic-preview" class="quote-graphic-preview theme-cream">
-        <div>
-          <div id="quote-graphic-sticker" class="quote-graphic-sticker">🧶</div>
-          <div id="quote-graphic-body" class="quote-graphic-body">Dein eigener Gedanke erscheint hier als schöne Grafik – ganz nach dir.</div>
+      <div id="quote-studio-body" class="hidden">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+          <button type="button" class="text-btn" onclick="useCurrentImpulseAsDraft()">Aktuellen Impuls übernehmen</button>
         </div>
-        <div class="quote-graphic-footer">
-          <span>mellas_welt</span>
-          <span>MaschenGeflüster</span>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <textarea id="custom-quote-input" oninput="renderCustomQuotePreview()" placeholder="Dein eigener Gedanke, Spruch oder Witz..."></textarea>
         </div>
-      </div>
 
-      <label class="check-row">
-        <input type="checkbox" id="quote-in-deck" checked />
-        <span>In meine Impuls-Karten oben aufnehmen</span>
-      </label>
+        <div class="deco-section-label">Emoji in den Text einfügen</div>
+        <div class="emoji-strip">
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🧶')">🧶</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('✨')">✨</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🤍')">🤍</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🌿')">🌿</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('☕')">☕</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🧸')">🧸</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('😄')">😄</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🌸')">🌸</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🪡')">🪡</button>
+          <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🐑')">🐑</button>
+        </div>
 
-      <div class="form-group" style="margin-bottom:10px;">
-        <label for="quote-author-input" style="font-size:0.8rem; color:var(--text-muted);">Optional: Dein Name / @instagram für einen Community-Vorschlag</label>
-        <input type="text" id="quote-author-input" placeholder="z. B. @beispiel" style="padding:9px 12px; font-size:0.9rem;" />
-      </div>
+        <div class="deco-section-label">Symbol oben auf der Grafik</div>
+        <div class="emoji-strip" id="sticker-picker">
+          <button type="button" class="emoji-chip active" data-sticker="🧶" onclick="setQuoteSticker('🧶', this)">🧶</button>
+          <button type="button" class="emoji-chip" data-sticker="✨" onclick="setQuoteSticker('✨', this)">✨</button>
+          <button type="button" class="emoji-chip" data-sticker="🌿" onclick="setQuoteSticker('🌿', this)">🌿</button>
+          <button type="button" class="emoji-chip" data-sticker="☕" onclick="setQuoteSticker('☕', this)">☕</button>
+          <button type="button" class="emoji-chip" data-sticker="🤍" onclick="setQuoteSticker('🤍', this)">🤍</button>
+          <button type="button" class="emoji-chip" data-sticker="🧸" onclick="setQuoteSticker('🧸', this)">🧸</button>
+          <button type="button" class="emoji-chip" data-sticker="🌸" onclick="setQuoteSticker('🌸', this)">🌸</button>
+          <button type="button" class="emoji-chip" data-sticker="🐑" onclick="setQuoteSticker('🐑', this)">🐑</button>
+          <button type="button" class="emoji-chip" data-sticker="" onclick="setQuoteSticker('', this)" style="font-size:0.74rem;">Ohne</button>
+        </div>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-        <button type="button" class="icon-btn" onclick="saveCustomQuote()" style="justify-content:center; padding:11px;">
-          💾 Spruch merken
+        <div class="theme-picker">
+          <button type="button" id="theme-btn-cream" class="theme-btn active" onclick="setQuoteTheme('cream')">🕯️ Creme</button>
+          <button type="button" id="theme-btn-terracotta" class="theme-btn" onclick="setQuoteTheme('terracotta')">🧶 Rosé-Ton</button>
+          <button type="button" id="theme-btn-sage" class="theme-btn" onclick="setQuoteTheme('sage')">🌿 Salbei</button>
+        </div>
+
+        <div id="quote-graphic-preview" class="quote-graphic-preview theme-cream">
+          <div>
+            <div id="quote-graphic-sticker" class="quote-graphic-sticker">🧶</div>
+            <div id="quote-graphic-body" class="quote-graphic-body">Dein eigener Gedanke erscheint hier als schöne Grafik.</div>
+          </div>
+          <div class="quote-graphic-footer">
+            <span>mellas_welt</span>
+            <span>MaschenGeflüster</span>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="quote-in-deck" checked />
+          <span>In meine Impuls-Karten oben aufnehmen</span>
+        </label>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="quote-author-input" style="font-size:0.76rem; color:var(--text-muted);">Optional: Dein Name / @instagram für einen Vorschlag</label>
+          <input type="text" id="quote-author-input" placeholder="z. B. @beispiel" style="padding:9px 12px; font-size:0.88rem;" />
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <button type="button" class="icon-btn" onclick="saveCustomQuote()" style="justify-content:center; padding:10px;">
+            💾 Merken
+          </button>
+          <button type="button" class="btn-primary" onclick="shareQuoteAsImage()" style="margin-top:0; padding:10px; font-size:0.88rem;">
+            📤 Grafik teilen
+          </button>
+        </div>
+
+        <button type="button" class="icon-btn" onclick="submitQuoteToMellasWelt()" style="width:100%; justify-content:center; padding:10px; margin-top:8px; background:var(--soft); font-size:0.82rem;">
+          💌 Für die Maschen-Post vorschlagen
         </button>
-        <button type="button" class="btn-primary" onclick="shareQuoteAsImage()" style="margin-top:0; padding:11px; font-size:0.92rem;">
-          📤 Grafik teilen
-        </button>
       </div>
-
-      <button type="button" class="icon-btn" onclick="submitQuoteToMellasWelt()" style="width:100%; justify-content:center; padding:10px; margin-top:8px; background:var(--accent-light); border-color:#E8C794; color:#6F4917; font-size:0.86rem;">
-        💌 Für die Maschen-Post vorschlagen
-      </button>
 
       <div id="saved-quotes-container" class="saved-quotes-list"></div>
     </div>
 
-    <!-- Community-Mitmach-Anreiz für Instagram -->
+    <!-- Community-Mitmach-Anreiz -->
     <div class="community-card">
-      <div style="font-weight: 700; font-size: 1rem;">📸 Zeig dein Werk & markiere @mellas_welt</div>
-      <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.45;">
-        Teil gern dein fertiges Projekt, deine Garnkombi oder deinen Häkel-Moment auf Instagram oder im Status und markiere <strong>@mellas_welt</strong>.
+      <div style="font-weight: 700; font-size: 0.96rem;">📸 Zeig dein Werk & markiere @mellas_welt</div>
+      <div style="font-size: 0.82rem; color: var(--text-muted);">
+        Teil gern dein fertiges Stück oder deinen Maschen-Moment auf Instagram oder im Status und markiere <strong>@mellas_welt</strong>.
       </div>
       <div class="community-actions">
-        <button class="icon-btn" onclick="shareCommunityInvite()" style="justify-content:center; padding:11px 12px; font-size:0.86rem;">
+        <button class="icon-btn" onclick="shareCommunityInvite()" style="justify-content:center; padding:10px 12px; font-size:0.82rem;">
           ✍️ Caption kopieren
         </button>
         <a class="insta-btn" href="https://www.instagram.com/mellas_welt/" target="_blank" rel="noopener">
@@ -1321,13 +1328,13 @@
 
     <div class="section-box">
       <div class="section-title"><span>💾 Datensicherung (Backup)</span></div>
-      <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0;">
+      <div class="section-sub">
         Deine Projekte werden sicher direkt hier im Browser gespeichert. Mit einem Backup kannst du deine Daten auf ein anderes Gerät übertragen.
-      </p>
-      <button class="icon-btn" onclick="exportData()" style="width:100%; justify-content:center; margin-bottom:10px; padding:12px;">
+      </div>
+      <button class="icon-btn" onclick="exportData()" style="width:100%; justify-content:center; margin-bottom:10px; padding:11px;">
         ⬇️ Backup herunterladen (.json)
       </button>
-      <label class="icon-btn" style="width:100%; justify-content:center; padding:12px; cursor:pointer;">
+      <label class="icon-btn" style="width:100%; justify-content:center; padding:11px; cursor:pointer;">
         ⬆️ Backup wiederherstellen
         <input type="file" accept=".json" onchange="importData(event)" style="display:none;" />
       </label>
@@ -1361,9 +1368,7 @@
       'on-the-go': '👜 Für unterwegs'
     };
 
-    // --- MASCHEN-POST IMPULSE, COMMUNITY & IMPULSFRAGEN ---
     const MASCHEN_FACTS = [
-      // 🤔 Impulsfragen zum Nachdenken (9)
       { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Wann greifst du am liebsten zur Häkelnadel: um runterzukommen und abzuschalten – oder weil du unbedingt sehen willst, wie es weitergeht?' },
       { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Was macht ein Stück für dich wirklich „fertig“ – die letzte Masche, das Vernähen oder der Moment, in dem es seinen Platz gefunden hat?' },
       { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Welche kleine Abweichung von einer Anleitung hat bei dir schon mal etwas Schöneres entstehen lassen als gedacht?' },
@@ -1374,7 +1379,6 @@
       { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Was bleibt von einem handgemachten Stück länger hängen: wie perfekt die Maschen sind oder wer es gemacht hat?' },
       { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Welches angefangene Stück wartet gerade leise auf dich – und brauchst du es wirklich heute oder darf es noch warten?' },
 
-      // 🧵 Werkstatt mellas_welt (10)
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Ein Projekt muss nicht an einem Stück durchlaufen: Gerade bei kleinen Figuren oder Accessoires darf eine Runde auch einfach mal bis zum nächsten freien Moment warten.' },
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Reste müssen nicht perfekt sortiert sein, bevor sie genutzt werden – oft entsteht aus ein paar übrig gebliebenen Knäueln erst die schönste Farbkombination.' },
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Wenn sich beim Häkeln etwas verheddert oder zu stramm anfühlt, ist das kein Scheitern – meistens ist es nur ein Zeichen für eine kleine Verschnaufpause.' },
@@ -1386,10 +1390,8 @@
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Auch ein unfertiger Korb voller Ideen ist ein guter Korb – Hauptsache, es macht Spaß, wenn du hineinblickst.' },
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Wenn ein Teil beim ersten Mal nicht ganz sitzt: kurz durchatmen, auftrennen oder neu ansetzen – oft wird es beim zweiten Mal sogar schöner.' },
 
-      // 💛 Aus der Community
       { cat: 'community', label: '💛 Community', text: '„Meine beste Häkelregel: Wenn ich anfange, zu schnell zu häkeln, wird es Zeit für einen Schluck Tee und drei tiefe Atemzüge.“' },
 
-      // 🧘‍♀️ Pause (10)
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Die Hand wird müde oder der Kopf braucht Abstand? Leg die Nadel für 5 Minuten beiseite, trink ein Glas Wasser oder schau kurz aus dem Fenster.' },
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Kurze Hand-Pause: Hände locker ausschütteln, Finger sanft spreizen und die Schultern einmal bewusst fallen lassen.' },
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Wenn der Faden ständig zwirbelt: Knäuel kurz abwickeln, den Faden aushängen lassen und erst dann weitermachen.' },
@@ -1401,7 +1403,6 @@
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Eine kleine Handgelenk-Runde: Kreise die Handgelenke sanft in beide Richtungen, bevor du weitermachst.' },
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Du musst ein Projekt nicht heute fertig bekommen. Manchmal ist das beste Weitermachen ein bewusster Stopp.' },
 
-      // 💡 Tipps (10)
       { cat: 'tipp', label: '💡 Häkel-Tipp', text: 'Bei sehr dunklem Garn hilft ein heller Untergrund auf dem Schoß (z. B. ein weißes Tuch) – so siehst du jede einzelne Masche deutlich besser.' },
       { cat: 'tipp', label: '💡 Amigurumi-Tipp', text: 'Wenn du bei Amigurumis mit „Yarn Under“ (Faden von oben holen) statt „Yarn Over“ häkelst, werden die Maschen kleiner, kreuzförmiger und die Füllwatte blitzt kaum durch.' },
       { cat: 'tipp', label: '💡 Runden-Tipp', text: 'Ein kleiner Kontrastfaden als Rundenmarkierer lässt sich bei Spiralrunden einfach hochlegen – so musst du nicht nach jeder Runde einen Plastikmarker umhängen.' },
@@ -1413,7 +1414,6 @@
       { cat: 'tipp', label: '💡 Licht-Tipp', text: 'Tageslicht oder eine warme Lampe direkt über der Arbeit hilft enorm bei flauschigen oder strukturierten Garnen.' },
       { cat: 'tipp', label: '💡 Maschen-Tipp', text: 'Wenn die Kanten beim Reihenhäkeln schief werden, zähle am Ende jeder Reihe kurz die Maschen nach, bevor du wendest.' },
 
-      // 🐑 Funfacts (9)
       { cat: 'funfact', label: '🐑 Funfact', text: 'Häkeln lässt sich im Gegensatz zum Stricken kaum vollständig maschinell nachahmen: Echte Häkelmaschen entstehen bis heute fast immer durch Handarbeit.' },
       { cat: 'funfact', label: '🐑 Funfact', text: 'Schafwolle kann bis zu einem Drittel ihres eigenen Gewichts an Feuchtigkeit aufnehmen, ohne sich klamm anzufühlen – und bleibt trotzdem angenehm warm.' },
       { cat: 'funfact', label: '🐑 Funfact', text: 'Handarbeiten wie Häkeln und Stricken wirken durch die gleichmäßigen, wiederholenden Bewegungen ähnlich beruhigend auf Puls und Kopf wie eine kleine Pause vom Bildschirm.' },
@@ -1424,7 +1424,6 @@
       { cat: 'funfact', label: '🐑 Funfact', text: 'Alpaka-Fasern enthalten winzige Lufteinschlüsse, sind sehr leicht und kratzen meist deutlich weniger als klassische Schafwolle.' },
       { cat: 'funfact', label: '🐑 Funfact', text: 'Baumwollgarn ist formstabil und hitzebeständig – deshalb eignet es sich so gut für Topflappen, Waschlappen und Spielzeug.' },
 
-      // 😄 Schmunzler (9)
       { cat: 'witz', label: '😄 Schmunzler', text: '„Ich habe keinen Wollvorrat – ich betreibe ein gut sortiertes Textilmuseum für zukünftige Projekte.“' },
       { cat: 'witz', label: '😄 Schmunzler', text: 'Nur noch eine Runde. Und danach noch eine. Plötzlich ist es 01:30 Uhr und der Teddy hat schon zwei Ohren.' },
       { cat: 'witz', label: '😄 Schmunzler', text: 'Häkeln ist das einzige Hobby, bei dem man stundenlang Knoten macht – und am Ende trotzdem entspannter ist als vorher.' },
@@ -1450,6 +1449,15 @@
     let customQuotes = JSON.parse(localStorage.getItem('eigene_sprueche_v1')) || [];
     let currentCardKey = null;
     let lastSummaryText = '';
+    let studioOpen = false;
+
+    function toggleQuoteStudio(forceOpen = null) {
+      studioOpen = typeof forceOpen === 'boolean' ? forceOpen : !studioOpen;
+      const body = document.getElementById('quote-studio-body');
+      const btn = document.getElementById('toggle-studio-btn');
+      if (body) body.classList.toggle('hidden', !studioOpen);
+      if (btn) btn.innerText = studioOpen ? 'Zuklappen' : 'Ausklappen';
+    }
 
     function getAllCardsPool() {
       const baseCards = MASCHEN_FACTS.map((item, idx) => ({
@@ -1524,7 +1532,7 @@
 
     function getActiveQuoteText() {
       const val = (document.getElementById('custom-quote-input')?.value || '').trim();
-      return val || 'Dein eigener Gedanke, Spruch oder Witz erscheint hier als Grafik – ganz nach dir.';
+      return val || 'Dein eigener Gedanke erscheint hier als Grafik.';
     }
 
     function renderCustomQuotePreview() {
@@ -1594,6 +1602,7 @@
     function loadSavedQuote(id) {
       const q = customQuotes.find(x => x.id === id);
       if (!q) return;
+      toggleQuoteStudio(true);
       document.getElementById('custom-quote-input').value = q.text;
       const inDeckEl = document.getElementById('quote-in-deck');
       if (inDeckEl) inDeckEl.checked = q.inDeck !== false;
@@ -1654,10 +1663,10 @@
       const ctx = canvas.getContext('2d');
 
       const palette = {
-        cream: { bg1: '#FFFDF9', bg2: '#F2E7D8', text: '#332D29', muted: '#8A7E74', accent: '#C86D51', border: '#E4D6C5' },
-        terracotta: { bg1: '#C86D51', bg2: '#A55238', text: '#FFFFFF', muted: 'rgba(255,255,255,0.82)', accent: '#FBF2E4', border: 'rgba(255,255,255,0.28)' },
-        sage: { bg1: '#6B8E78', bg2: '#4E6D59', text: '#FFFFFF', muted: 'rgba(255,255,255,0.82)', accent: '#FBF2E4', border: 'rgba(255,255,255,0.28)' }
-      }[theme] || { bg1: '#FFFDF9', bg2: '#F2E7D8', text: '#332D29', muted: '#8A7E74', accent: '#C86D51', border: '#E4D6C5' };
+        cream: { bg1: '#FFFDF9', bg2: '#F5EFE7', text: '#332D29', muted: '#7C7269', accent: '#9E4F37', border: '#E8DDD0' },
+        terracotta: { bg1: '#FBF0EC', bg2: '#F3E0D9', text: '#332D29', muted: '#7C7269', accent: '#9E4F37', border: '#E2BDB0' },
+        sage: { bg1: '#EEF5F0', bg2: '#DCEAE0', text: '#2E3F34', muted: '#5D7264', accent: '#3D634B', border: '#C2D8C9' }
+      }[theme] || { bg1: '#FFFDF9', bg2: '#F5EFE7', text: '#332D29', muted: '#7C7269', accent: '#9E4F37', border: '#E8DDD0' };
 
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, palette.bg1);
@@ -1788,7 +1797,7 @@
 
       if (pool.length === 0) {
         catEl.innerText = '✍️ Meine Sprüche';
-        textEl.innerText = 'Du hast noch keinen eigenen Spruch für die Karten gespeichert. Schreib unten einen Spruch und lass „In meine Impuls-Karten oben aufnehmen“ angehakt.';
+        textEl.innerText = 'Du hast noch keinen eigenen Spruch für die Karten gespeichert. Klapp unten „Eigener Spruch & Grafik“ auf und lass „In meine Impuls-Karten oben aufnehmen“ angehakt.';
         authorEl.classList.add('hidden');
       } else {
         let activeItem = pool.find(x => x.key === currentCardKey);
@@ -1990,12 +1999,12 @@
       const hooks = [...new Set(projects.map(p => (p.hook || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
       const locs = [...new Set(projects.map(p => (p.location || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
 
-      hookSelect.innerHTML = '<option value="">🪝 Alle Nadeln</option>' + hooks.map(h =>
+      hookSelect.innerHTML = '<option value="">🪝 Nadeln</option>' + hooks.map(h =>
         `<option value="${escapeHtml(h)}">🪝 ${escapeHtml(h)}</option>`
       ).join('');
       if (hooks.includes(prevHook)) hookSelect.value = prevHook;
 
-      locSelect.innerHTML = '<option value="">👜 Alle Orte</option>' + locs.map(l =>
+      locSelect.innerHTML = '<option value="">👜 Orte</option>' + locs.map(l =>
         `<option value="${escapeHtml(l)}">👜 ${escapeHtml(l)}</option>`
       ).join('');
       if (locs.includes(prevLoc)) locSelect.value = prevLoc;
