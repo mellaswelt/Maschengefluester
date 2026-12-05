@@ -118,6 +118,57 @@
       border-color: var(--primary);
     }
 
+    /* Ruhige Statistik-Leiste */
+    .stats-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+    .stat-lbl {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .stats-sub {
+      margin-top: 9px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     /* Search & Attribute Filters */
     .search-filter-box {
       background: var(--card);
@@ -144,13 +195,19 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    .filter-selects select {
+    .filter-selects-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .filter-selects select,
+    .filter-selects-3 select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 8px 9px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text);
     }
     .filter-reset-row {
@@ -202,6 +259,19 @@
     .badge-active { background: var(--secondary-light); color: var(--secondary); }
     .badge-paused { background: var(--accent-light); color: #B37B34; }
     .badge-done { background: var(--primary-light); color: var(--primary); }
+
+    .fit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-light);
+      color: #6F4917;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
 
     .location-tag {
       display: inline-flex;
@@ -615,7 +685,13 @@
       line-height: 1.55;
       font-weight: 600;
       color: var(--text);
-      margin: 0 0 16px 0;
+      margin: 0 0 10px 0;
+    }
+    .spotlight-author {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 14px;
     }
     .spotlight-actions {
       display: grid;
@@ -632,7 +708,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 185px;
+      min-height: 205px;
+      text-align: center;
     }
     .theme-cream {
       background: linear-gradient(145deg, #FFFDF9 0%, #F4ECE1 100%);
@@ -646,12 +723,17 @@
       background: linear-gradient(145deg, #6B8E78 0%, #50705C 100%);
       color: #FFFFFF;
     }
+    .quote-graphic-sticker {
+      font-size: 2rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
     .quote-graphic-body {
       font-size: 1.15rem;
       font-weight: 700;
       line-height: 1.48;
       white-space: pre-line;
-      margin: 6px 0 16px;
+      margin: 4px 0 16px;
     }
     .quote-graphic-footer {
       font-size: 0.78rem;
@@ -682,6 +764,56 @@
       background: var(--primary-light);
       color: var(--primary-dark);
     }
+
+    /* Emoji- & Deko-Leiste */
+    .deco-section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .emoji-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .emoji-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1;
+    }
+    .emoji-chip:active {
+      transform: scale(0.94);
+    }
+    .emoji-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
     .saved-quotes-list {
       display: flex;
       flex-direction: column;
@@ -715,20 +847,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-    .community-ideas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .idea-chip {
-      background: #FAF6F0;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 12px;
     }
     .community-actions {
       display: grid;
@@ -810,6 +928,29 @@
       <button class="pill" onclick="setFilter('done', this)">Fertig</button>
     </div>
 
+    <!-- Ruhige Projekt-Statistiken -->
+    <div class="stats-card" id="stats-card">
+      <div class="stats-header">
+        <span>📊 Dein Maschen-Überblick</span>
+        <span id="stats-done-pill" style="color:var(--primary-dark);"></span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-rows">0</div>
+          <div class="stat-lbl">Reihen / Runden</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-active">0</div>
+          <div class="stat-lbl">In Arbeit / Pause</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-hook">—</div>
+          <div class="stat-lbl">Oft genutzt</div>
+        </div>
+      </div>
+      <div class="stats-sub" id="stats-sub"></div>
+    </div>
+
     <div class="search-filter-box">
       <input
         type="text"
@@ -818,7 +959,13 @@
         placeholder="🔍 Suche nach Projekt, Garn, Ort oder Notiz..."
         oninput="renderProjectList()"
       />
-      <div class="filter-selects">
+      <div class="filter-selects-3">
+        <select id="filter-fit" onchange="renderProjectList()">
+          <option value="">🕒 Wann passend?</option>
+          <option value="quick">⚡ Zwischendurch</option>
+          <option value="calm">🛋️ Ruhige Abende</option>
+          <option value="on-the-go">👜 Unterwegs</option>
+        </select>
         <select id="filter-hook" onchange="renderProjectList()">
           <option value="">🪝 Alle Nadeln</option>
         </select>
@@ -891,9 +1038,13 @@
       <div id="counters-container"></div>
     </div>
 
-    <!-- Lagerort & Zeitraum -->
+    <!-- Lagerort, Passender Moment & Zeitraum -->
     <div class="section-box" style="background: #FFFDF9;">
-      <div class="section-title"><span>👜 Aufbewahrung & Zeitraum</span></div>
+      <div class="section-title"><span>👜 Passender Moment, Ort & Zeitraum</span></div>
+      <div class="info-row">
+        <div class="info-label">Wann lohnt sich dieses Projekt?</div>
+        <div class="info-val" id="det-fit" style="font-weight: 700; color: #6F4917;"></div>
+      </div>
       <div class="info-row">
         <div class="info-label">Wo liegt das Projekt? (Beutel / Korb)</div>
         <div class="info-val" id="det-location" style="font-weight: 700; color: var(--primary-dark);"></div>
@@ -960,6 +1111,16 @@
         </div>
 
         <div class="form-group">
+          <label for="form-fit">🕒 Wann lohnt sich dieses Projekt?</label>
+          <select id="form-fit">
+            <option value="">Noch offen / flexibel</option>
+            <option value="quick">⚡ Für zwischendurch (kleine Runden, wenig Kopf)</option>
+            <option value="calm">🛋️ Für ruhige Abende (Zählen, Formgebung, Fokus)</option>
+            <option value="on-the-go">👜 Für unterwegs (im Beutel gut mitnehmbar)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label for="form-location">👜 Wo liegt es? (Beutel / Ort)</label>
           <input type="text" id="form-location" placeholder="z. B. Rosa Stoffbeutel, Korb am Sofa..." />
         </div>
@@ -1003,20 +1164,23 @@
 
   <!-- VIEW 4: MASCHEN-POST (IMPULSFRAGEN, EIGENE GRAFIK & MITMACH-ANREIZ) -->
   <main id="view-post" class="container hidden">
-    <div class="filter-bar">
+    <div class="filter-bar" id="post-filter-bar">
       <button class="pill active" onclick="setFactFilter('all', this)">Alle</button>
       <button class="pill" onclick="setFactFilter('fragen', this)">🤔 Impulsfragen</button>
       <button class="pill" onclick="setFactFilter('werkstatt', this)">🧵 Werkstatt mellas_welt</button>
+      <button class="pill" onclick="setFactFilter('community', this)">💛 Community</button>
       <button class="pill" onclick="setFactFilter('pause', this)">🧘‍♀️ Pause</button>
       <button class="pill" onclick="setFactFilter('tipp', this)">💡 Tipps</button>
       <button class="pill" onclick="setFactFilter('funfact', this)">🐑 Funfacts</button>
       <button class="pill" onclick="setFactFilter('witz', this)">😄 Schmunzler</button>
+      <button class="pill" onclick="setFactFilter('mine', this)">✍️ Meine</button>
     </div>
 
     <!-- Zufalls-Impulskarte -->
     <div class="spotlight-card">
       <span class="spotlight-tag" id="spotlight-cat">✨ Maschen-Impuls</span>
       <p class="spotlight-text" id="spotlight-text"></p>
+      <div class="spotlight-author hidden" id="spotlight-author"></div>
       <div class="spotlight-actions">
         <button class="icon-btn" onclick="nextFact()" style="justify-content:center; padding:11px;">
           🎲 Nächster Impuls
@@ -1034,11 +1198,38 @@
         <button type="button" class="text-btn" onclick="useCurrentImpulseAsDraft()">Impuls übernehmen</button>
       </div>
       <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px; line-height:1.45;">
-        Schreib deinen eigenen Spruch, Gedanken, Witz oder eine Antwort auf eine Impulsfrage – mit deiner eigenen Handschrift und Wiedererkennungswert.
+        Schreib deinen eigenen Spruch, Gedanken, Witz oder eine Antwort auf eine Impulsfrage – merke ihn dir für deine Karten oder schlage ihn für die Maschen-Post vor.
       </div>
 
-      <div class="form-group" style="margin-bottom:10px;">
+      <div class="form-group" style="margin-bottom:8px;">
         <textarea id="custom-quote-input" oninput="renderCustomQuotePreview()" placeholder="Dein eigener Gedanke, Spruch oder Witz..."></textarea>
+      </div>
+
+      <div class="deco-section-label">✨ Emoji direkt in den Text einfügen:</div>
+      <div class="emoji-strip">
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🧶')">🧶</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('✨')">✨</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🤍')">🤍</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🌿')">🌿</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('☕')">☕</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🧸')">🧸</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('😄')">😄</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🌸')">🌸</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🪡')">🪡</button>
+        <button type="button" class="emoji-chip" onclick="insertEmojiToQuote('🐑')">🐑</button>
+      </div>
+
+      <div class="deco-section-label">🎨 Deko-Symbol oben auf der Grafik:</div>
+      <div class="emoji-strip" id="sticker-picker">
+        <button type="button" class="emoji-chip active" data-sticker="🧶" onclick="setQuoteSticker('🧶', this)">🧶</button>
+        <button type="button" class="emoji-chip" data-sticker="✨" onclick="setQuoteSticker('✨', this)">✨</button>
+        <button type="button" class="emoji-chip" data-sticker="🌿" onclick="setQuoteSticker('🌿', this)">🌿</button>
+        <button type="button" class="emoji-chip" data-sticker="☕" onclick="setQuoteSticker('☕', this)">☕</button>
+        <button type="button" class="emoji-chip" data-sticker="🤍" onclick="setQuoteSticker('🤍', this)">🤍</button>
+        <button type="button" class="emoji-chip" data-sticker="🧸" onclick="setQuoteSticker('🧸', this)">🧸</button>
+        <button type="button" class="emoji-chip" data-sticker="🌸" onclick="setQuoteSticker('🌸', this)">🌸</button>
+        <button type="button" class="emoji-chip" data-sticker="🐑" onclick="setQuoteSticker('🐑', this)">🐑</button>
+        <button type="button" class="emoji-chip" data-sticker="" onclick="setQuoteSticker('', this)" style="font-size:0.78rem;">Ohne</button>
       </div>
 
       <div class="theme-picker">
@@ -1048,11 +1239,24 @@
       </div>
 
       <div id="quote-graphic-preview" class="quote-graphic-preview theme-cream">
-        <div id="quote-graphic-body" class="quote-graphic-body">Dein eigener Gedanke erscheint hier als schöne Grafik – ganz nach dir.</div>
+        <div>
+          <div id="quote-graphic-sticker" class="quote-graphic-sticker">🧶</div>
+          <div id="quote-graphic-body" class="quote-graphic-body">Dein eigener Gedanke erscheint hier als schöne Grafik – ganz nach dir.</div>
+        </div>
         <div class="quote-graphic-footer">
           <span>mellas_welt</span>
           <span>MaschenGeflüster</span>
         </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="quote-in-deck" checked />
+        <span>In meine Impuls-Karten oben aufnehmen</span>
+      </label>
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <label for="quote-author-input" style="font-size:0.8rem; color:var(--text-muted);">Optional: Dein Name / @instagram für einen Community-Vorschlag</label>
+        <input type="text" id="quote-author-input" placeholder="z. B. @beispiel" style="padding:9px 12px; font-size:0.9rem;" />
       </div>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
@@ -1064,6 +1268,10 @@
         </button>
       </div>
 
+      <button type="button" class="icon-btn" onclick="submitQuoteToMellasWelt()" style="width:100%; justify-content:center; padding:10px; margin-top:8px; background:var(--accent-light); border-color:#E8C794; color:#6F4917; font-size:0.86rem;">
+        💌 Für die Maschen-Post vorschlagen
+      </button>
+
       <div id="saved-quotes-container" class="saved-quotes-list"></div>
     </div>
 
@@ -1071,13 +1279,7 @@
     <div class="community-card">
       <div style="font-weight: 700; font-size: 1rem;">📸 Zeig dein Werk & markiere @mellas_welt</div>
       <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.45;">
-        Du hast ein Projekt beendet, eine schöne Garnkombi entdeckt oder nutzt den Begleiter im Alltag? Teil dein Bild gern auf Instagram oder in deinem Status und tagge <strong>@mellas_welt</strong>.
-      </div>
-      <div class="community-ideas">
-        <span class="idea-chip">🧸 Fertiges Projekt</span>
-        <span class="idea-chip">🧶 Garn & Nadel</span>
-        <span class="idea-chip">☕ Maschen-Pause</span>
-        <span class="idea-chip">📱 Im Alltag dabei</span>
+        Teil gern dein fertiges Projekt, deine Garnkombi oder deinen Häkel-Moment auf Instagram oder im Status und markiere <strong>@mellas_welt</strong>.
       </div>
       <div class="community-actions">
         <button class="icon-btn" onclick="shareCommunityInvite()" style="justify-content:center; padding:11px 12px; font-size:0.86rem;">
@@ -1153,7 +1355,13 @@
   </nav>
 
   <script>
-    // --- MASCHEN-POST IMPULSE & IMPULSFRAGEN ---
+    const FIT_LABELS = {
+      'quick': '⚡ Für zwischendurch',
+      'calm': '🛋️ Für ruhige Abende',
+      'on-the-go': '👜 Für unterwegs'
+    };
+
+    // --- MASCHEN-POST IMPULSE, COMMUNITY & IMPULSFRAGEN ---
     const MASCHEN_FACTS = [
       // 🤔 Impulsfragen zum Nachdenken (9)
       { cat: 'fragen', label: '🤔 Impulsfrage', text: 'Wann greifst du am liebsten zur Häkelnadel: um runterzukommen und abzuschalten – oder weil du unbedingt sehen willst, wie es weitergeht?' },
@@ -1177,6 +1385,9 @@
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Unterschiedliche Garne fühlen sich an derselben Nadel völlig anders an – das Ausprobieren gehört einfach dazu.' },
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Auch ein unfertiger Korb voller Ideen ist ein guter Korb – Hauptsache, es macht Spaß, wenn du hineinblickst.' },
       { cat: 'werkstatt', label: '🧵 Werkstatt mellas_welt', text: 'Wenn ein Teil beim ersten Mal nicht ganz sitzt: kurz durchatmen, auftrennen oder neu ansetzen – oft wird es beim zweiten Mal sogar schöner.' },
+
+      // 💛 Aus der Community
+      { cat: 'community', label: '💛 Community', text: '„Meine beste Häkelregel: Wenn ich anfange, zu schnell zu häkeln, wird es Zeit für einen Schluck Tee und drei tiefe Atemzüge.“' },
 
       // 🧘‍♀️ Pause (10)
       { cat: 'pause', label: '🧘‍♀️ Pause', text: 'Die Hand wird müde oder der Kopf braucht Abstand? Leg die Nadel für 5 Minuten beiseite, trink ein Glas Wasser oder schau kurz aus dem Fenster.' },
@@ -1234,13 +1445,72 @@
     ];
 
     let currentFactFilter = 'all';
-    let currentFactIndex = Math.floor(Math.random() * MASCHEN_FACTS.length);
-    let lastSummaryText = '';
     let currentQuoteTheme = 'cream';
+    let currentQuoteSticker = '🧶';
     let customQuotes = JSON.parse(localStorage.getItem('eigene_sprueche_v1')) || [];
+    let currentCardKey = null;
+    let lastSummaryText = '';
+
+    function getAllCardsPool() {
+      const baseCards = MASCHEN_FACTS.map((item, idx) => ({
+        key: 'base_' + idx,
+        cat: item.cat,
+        label: item.label,
+        text: item.text,
+        author: item.author || '',
+        inDeck: true
+      }));
+
+      const mineCards = customQuotes
+        .filter(q => q.inDeck !== false)
+        .map(q => ({
+          key: 'mine_' + q.id,
+          cat: 'mine',
+          label: '✍️ Mein Spruch',
+          text: q.sticker ? `${q.sticker} ${q.text}` : q.text,
+          author: 'Eigener Spruch',
+          inDeck: true
+        }));
+
+      return [...baseCards, ...mineCards];
+    }
+
+    function getFilteredCards() {
+      const pool = getAllCardsPool();
+      if (currentFactFilter === 'all') return pool;
+      return pool.filter(item => item.cat === currentFactFilter);
+    }
 
     function saveCustomQuotes() {
       localStorage.setItem('eigene_sprueche_v1', JSON.stringify(customQuotes));
+    }
+
+    function insertEmojiToQuote(emoji) {
+      const input = document.getElementById('custom-quote-input');
+      if (!input) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const before = input.value.slice(0, start);
+      const after = input.value.slice(end);
+      const spacer = before && !before.endsWith(' ') && !before.endsWith('\n') ? ' ' : '';
+      input.value = before + spacer + emoji + after;
+      const cursorPos = (before + spacer + emoji).length;
+      input.focus();
+      input.setSelectionRange(cursorPos, cursorPos);
+      renderCustomQuotePreview();
+    }
+
+    function setQuoteSticker(sticker, btn) {
+      currentQuoteSticker = sticker;
+      document.querySelectorAll('#sticker-picker .emoji-chip').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        document.querySelectorAll('#sticker-picker .emoji-chip').forEach(b => {
+          if ((b.getAttribute('data-sticker') || '') === sticker) b.classList.add('active');
+        });
+      }
+      renderCustomQuotePreview();
     }
 
     function setQuoteTheme(theme) {
@@ -1259,18 +1529,29 @@
 
     function renderCustomQuotePreview() {
       const box = document.getElementById('quote-graphic-preview');
+      const stickerEl = document.getElementById('quote-graphic-sticker');
       const body = document.getElementById('quote-graphic-body');
       if (!box || !body) return;
 
       box.classList.remove('theme-cream', 'theme-terracotta', 'theme-sage');
       box.classList.add('theme-' + currentQuoteTheme);
+
+      if (stickerEl) {
+        if (currentQuoteSticker) {
+          stickerEl.innerText = currentQuoteSticker;
+          stickerEl.classList.remove('hidden');
+        } else {
+          stickerEl.classList.add('hidden');
+        }
+      }
       body.innerText = getActiveQuoteText();
     }
 
     function useCurrentImpulseAsDraft() {
-      const activeItem = MASCHEN_FACTS[currentFactIndex] || MASCHEN_FACTS[0];
+      const pool = getFilteredCards();
+      const activeItem = pool.find(x => x.key === currentCardKey) || pool[0] || getAllCardsPool()[0];
       const input = document.getElementById('custom-quote-input');
-      if (input) {
+      if (input && activeItem) {
         input.value = activeItem.text;
         renderCustomQuotePreview();
       }
@@ -1278,31 +1559,54 @@
 
     function saveCustomQuote() {
       const input = document.getElementById('custom-quote-input');
+      const inDeckEl = document.getElementById('quote-in-deck');
       const text = (input?.value || '').trim();
       if (!text) {
         alert('Schreib erst einen eigenen Spruch oder Gedanken hinein.');
         return;
       }
-      customQuotes.unshift({
+      const inDeck = inDeckEl ? inDeckEl.checked : true;
+      const newQuote = {
         id: Date.now().toString(),
         text: text,
-        theme: currentQuoteTheme
-      });
+        theme: currentQuoteTheme,
+        sticker: currentQuoteSticker,
+        inDeck: inDeck
+      };
+      customQuotes.unshift(newQuote);
       saveCustomQuotes();
       renderSavedQuotes();
+      if (inDeck) {
+        currentCardKey = 'mine_' + newQuote.id;
+        renderMaschenPost();
+      }
+    }
+
+    function toggleQuoteInDeck(id) {
+      const q = customQuotes.find(x => x.id === id);
+      if (!q) return;
+      q.inDeck = !(q.inDeck !== false);
+      saveCustomQuotes();
+      renderSavedQuotes();
+      renderMaschenPost();
     }
 
     function loadSavedQuote(id) {
       const q = customQuotes.find(x => x.id === id);
       if (!q) return;
       document.getElementById('custom-quote-input').value = q.text;
+      const inDeckEl = document.getElementById('quote-in-deck');
+      if (inDeckEl) inDeckEl.checked = q.inDeck !== false;
+      setQuoteSticker(q.sticker !== undefined ? q.sticker : '🧶');
       setQuoteTheme(q.theme || 'cream');
     }
 
     function deleteSavedQuote(id) {
       customQuotes = customQuotes.filter(x => x.id !== id);
       saveCustomQuotes();
+      if (currentCardKey === 'mine_' + id) currentCardKey = null;
       renderSavedQuotes();
+      renderMaschenPost();
     }
 
     function renderSavedQuotes() {
@@ -1312,15 +1616,38 @@
         container.innerHTML = '';
         return;
       }
-      container.innerHTML = customQuotes.map(q => `
-        <div class="saved-quote-item">
-          <div class="saved-quote-text" onclick="loadSavedQuote('${q.id}')">${escapeHtml(q.text)}</div>
-          <button type="button" class="text-btn" style="color:var(--danger);" onclick="deleteSavedQuote('${q.id}')">Löschen</button>
-        </div>
-      `).join('');
+      container.innerHTML = customQuotes.map(q => {
+        const prefix = q.sticker ? `${escapeHtml(q.sticker)} ` : '';
+        const isInDeck = q.inDeck !== false;
+        return `
+          <div class="saved-quote-item">
+            <div class="saved-quote-text" onclick="loadSavedQuote('${q.id}')">${prefix}${escapeHtml(q.text)}</div>
+            <button type="button" class="text-btn" onclick="toggleQuoteInDeck('${q.id}')">${isInDeck ? 'In Karten' : 'Nur gemerkt'}</button>
+            <button type="button" class="text-btn" style="color:var(--danger);" onclick="deleteSavedQuote('${q.id}')">Löschen</button>
+          </div>
+        `;
+      }).join('');
     }
 
-    function buildQuoteCanvas(text, theme) {
+    async function submitQuoteToMellasWelt() {
+      const text = (document.getElementById('custom-quote-input')?.value || '').trim();
+      const author = (document.getElementById('quote-author-input')?.value || '').trim();
+      if (!text) {
+        alert('Schreib erst deinen Spruch oder Gedanken hinein, den du vorschlagen möchtest.');
+        return;
+      }
+      const lines = [
+        'Community-Vorschlag für MaschenGeflüster (@mellas_welt):',
+        `"${text}"`
+      ];
+      if (author) lines.push(`Nennung: ${author}`);
+      await shareTextWithFallback(
+        lines.join('\n'),
+        'Vorschlag kopiert – du kannst ihn jetzt als DM an @mellas_welt schicken!'
+      );
+    }
+
+    function buildQuoteCanvas(text, theme, sticker) {
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
       canvas.height = 1080;
@@ -1342,19 +1669,15 @@
       ctx.lineWidth = 4;
       ctx.strokeRect(54, 54, canvas.width - 108, canvas.height - 108);
 
-      // Oberer Wiedererkennungs-Akzent
       ctx.fillStyle = palette.accent;
       ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('🧶 mellas_welt', 110, 145);
 
-      // Textumbruch berechnen
       const maxWidth = canvas.width - 220;
       const fontSize = text.length > 180 ? 42 : (text.length > 90 ? 50 : 58);
       const lineHeight = Math.round(fontSize * 1.42);
       ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-      ctx.fillStyle = palette.text;
-      ctx.textAlign = 'center';
 
       const paragraphs = text.split('\n');
       const lines = [];
@@ -1373,14 +1696,25 @@
         lines.push(current);
       });
 
-      const totalTextHeight = lines.length * lineHeight;
-      let startY = (canvas.height - totalTextHeight) / 2 + fontSize * 0.35;
+      const stickerBlockHeight = sticker ? 105 : 0;
+      const totalContentHeight = stickerBlockHeight + lines.length * lineHeight;
+      let startY = (canvas.height - totalContentHeight) / 2 + fontSize * 0.35;
+
+      if (sticker) {
+        ctx.font = '74px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(sticker, canvas.width / 2, startY + 20);
+        startY += stickerBlockHeight;
+      }
+
+      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.fillStyle = palette.text;
+      ctx.textAlign = 'center';
       lines.forEach(line => {
         ctx.fillText(line, canvas.width / 2, startY);
         startY += lineHeight;
       });
 
-      // Unterer Wiedererkennungs-Stempel
       ctx.fillStyle = palette.muted;
       ctx.font = '600 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.textAlign = 'center';
@@ -1396,7 +1730,7 @@
         return;
       }
 
-      const canvas = buildQuoteCanvas(rawText, currentQuoteTheme);
+      const canvas = buildQuoteCanvas(rawText, currentQuoteTheme, currentQuoteSticker);
       canvas.toBlob(async (blob) => {
         if (!blob) return;
         const file = new File([blob], 'mellas_welt-spruch.png', { type: 'image/png' });
@@ -1426,39 +1760,54 @@
 
     function setFactFilter(filter, btn) {
       currentFactFilter = filter;
-      document.querySelectorAll('#view-post .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const pool = getFilteredFacts();
-      if (pool.length > 0) {
-        currentFactIndex = MASCHEN_FACTS.indexOf(pool[0]);
-      }
+      document.querySelectorAll('#post-filter-bar .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const pool = getFilteredCards();
+      currentCardKey = pool.length > 0 ? pool[0].key : null;
       renderMaschenPost();
     }
 
-    function getFilteredFacts() {
-      return MASCHEN_FACTS.filter(item => currentFactFilter === 'all' || item.cat === currentFactFilter);
-    }
-
     function nextFact() {
-      const pool = getFilteredFacts();
+      const pool = getFilteredCards();
       if (pool.length === 0) return;
       if (pool.length === 1) {
-        currentFactIndex = MASCHEN_FACTS.indexOf(pool[0]);
+        currentCardKey = pool[0].key;
       } else {
-        const currentItem = MASCHEN_FACTS[currentFactIndex];
-        const candidates = pool.filter(x => x !== currentItem);
+        const candidates = pool.filter(x => x.key !== currentCardKey);
         const pick = candidates[Math.floor(Math.random() * candidates.length)];
-        currentFactIndex = MASCHEN_FACTS.indexOf(pick);
+        currentCardKey = pick.key;
       }
       renderMaschenPost();
     }
 
     function renderMaschenPost() {
-      const pool = getFilteredFacts();
-      const activeItem = MASCHEN_FACTS[currentFactIndex] || pool[0] || MASCHEN_FACTS[0];
+      const pool = getFilteredCards();
+      const catEl = document.getElementById('spotlight-cat');
+      const textEl = document.getElementById('spotlight-text');
+      const authorEl = document.getElementById('spotlight-author');
 
-      document.getElementById('spotlight-cat').innerText = activeItem.label;
-      document.getElementById('spotlight-text').innerText = activeItem.text;
+      if (pool.length === 0) {
+        catEl.innerText = '✍️ Meine Sprüche';
+        textEl.innerText = 'Du hast noch keinen eigenen Spruch für die Karten gespeichert. Schreib unten einen Spruch und lass „In meine Impuls-Karten oben aufnehmen“ angehakt.';
+        authorEl.classList.add('hidden');
+      } else {
+        let activeItem = pool.find(x => x.key === currentCardKey);
+        if (!activeItem) {
+          activeItem = pool[Math.floor(Math.random() * pool.length)];
+          currentCardKey = activeItem.key;
+        }
+        catEl.innerText = activeItem.label;
+        textEl.innerText = activeItem.text;
+        if (activeItem.author) {
+          authorEl.innerText = activeItem.author.startsWith('@')
+            ? `Eingereicht von ${activeItem.author}`
+            : activeItem.author;
+          authorEl.classList.remove('hidden');
+        } else {
+          authorEl.classList.add('hidden');
+        }
+      }
+
       renderCustomQuotePreview();
       renderSavedQuotes();
     }
@@ -1488,9 +1837,11 @@
     }
 
     async function shareCurrentFact() {
-      const pool = getFilteredFacts();
-      const activeItem = MASCHEN_FACTS[currentFactIndex] || pool[0] || MASCHEN_FACTS[0];
-      const shareText = `${activeItem.label}\n${activeItem.text}\n\n— MaschenGeflüster · @mellas_welt`;
+      const pool = getFilteredCards();
+      const activeItem = pool.find(x => x.key === currentCardKey) || pool[0];
+      if (!activeItem) return;
+      const authorLine = activeItem.author ? `\n(${activeItem.author})` : '';
+      const shareText = `${activeItem.label}\n${activeItem.text}${authorLine}\n\n— MaschenGeflüster · @mellas_welt`;
       await shareTextWithFallback(
         shareText,
         'Impuls kopiert – jetzt kannst du ihn in deinen WhatsApp-Status oder nach Instagram einfügen!'
@@ -1498,10 +1849,10 @@
     }
 
     async function shareCommunityInvite() {
-      const inviteText = 'Meine heutige Maschen-Runde & ein bisschen Woll-Liebe 🧶✨\n\nZeig dein Werk oder deinen Häkel-Alltag gern auf Instagram und markiere @mellas_welt!';
+      const inviteText = 'Schau mal, was bei mir gerade auf der Nadel liegt / fertig geworden ist 🧶✨\n\nTeilt gern eure Werke & Maschen-Momente auf Instagram und markiert @mellas_welt!';
       await shareTextWithFallback(
         inviteText,
-        'Caption kopiert – bereit für deinen Instagram-Post, deine Story oder deinen WhatsApp-Status mit @mellas_welt!'
+        'Caption kopiert – lässt sich super verschicken oder für deinen eigenen Post/Status nutzen!'
       );
     }
 
@@ -1528,6 +1879,7 @@
         id: Date.now().toString(),
         name: 'Mein erstes Amigurumi (Beispiel)',
         status: 'active',
+        fit: 'calm',
         hook: '2,5 mm',
         location: 'Heller Baumwollbeutel im Wohnzimmer',
         startDate: today,
@@ -1583,6 +1935,49 @@
       }
     }
 
+    // --- RUHIGE STATISTIKEN ---
+    function renderStats() {
+      const totalRows = projects.reduce((sum, p) => {
+        const cSum = (p.counters || []).reduce((cAcc, c) => cAcc + (Number(c.count) || 0), 0);
+        return sum + cSum;
+      }, 0);
+
+      const openCount = projects.filter(p => p.status === 'active' || p.status === 'paused').length;
+      const doneCount = projects.filter(p => p.status === 'done').length;
+
+      const hookCounts = {};
+      projects.forEach(p => {
+        const h = (p.hook || '').trim();
+        if (h) hookCounts[h] = (hookCounts[h] || 0) + 1;
+      });
+      const topHookEntry = Object.entries(hookCounts).sort((a, b) => b[1] - a[1])[0];
+      const topHook = topHookEntry ? topHookEntry[0] : '—';
+
+      const doneDurations = projects
+        .filter(p => p.status === 'done' && p.startDate && p.endDate)
+        .map(p => {
+          const d1 = new Date(p.startDate);
+          const d2 = new Date(p.endDate);
+          return Math.max(0, Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)));
+        });
+
+      const avgDays = doneDurations.length > 0
+        ? Math.round(doneDurations.reduce((a, b) => a + b, 0) / doneDurations.length)
+        : null;
+
+      document.getElementById('stat-rows').innerText = totalRows.toString();
+      document.getElementById('stat-active').innerText = openCount.toString();
+      document.getElementById('stat-hook').innerText = topHook;
+      document.getElementById('stats-done-pill').innerText = `${doneCount} fertig`;
+
+      const subParts = [];
+      if (doneCount > 0) subParts.push(`🎉 ${doneCount} ${doneCount === 1 ? 'Werk' : 'Werke'} abgeschlossen`);
+      if (avgDays !== null) subParts.push(`⏱️ Ø Dauer: ${avgDays} ${avgDays === 1 ? 'Tag' : 'Tage'}`);
+      if (subParts.length === 0) subParts.push('Jede gezählte Runde zählt – ganz in deinem Tempo.');
+
+      document.getElementById('stats-sub').innerHTML = subParts.map(t => `<span>${t}</span>`).join('');
+    }
+
     // --- PROJEKT-LISTE & FILTER ---
     function syncFilterDropdowns() {
       const hookSelect = document.getElementById('filter-hook');
@@ -1612,9 +2007,11 @@
         p.classList.toggle('active', i === 0);
       });
       const searchEl = document.getElementById('project-search');
+      const fitEl = document.getElementById('filter-fit');
       const hookEl = document.getElementById('filter-hook');
       const locEl = document.getElementById('filter-location');
       if (searchEl) searchEl.value = '';
+      if (fitEl) fitEl.value = '';
       if (hookEl) hookEl.value = '';
       if (locEl) locEl.value = '';
       renderProjectList();
@@ -1645,15 +2042,18 @@
     }
 
     function renderProjectList() {
+      renderStats();
       syncFilterDropdowns();
 
       const container = document.getElementById('project-list-container');
       const searchQuery = (document.getElementById('project-search')?.value || '').trim().toLowerCase();
+      const selectedFit = document.getElementById('filter-fit')?.value || '';
       const selectedHook = document.getElementById('filter-hook')?.value || '';
       const selectedLocation = document.getElementById('filter-location')?.value || '';
 
       const filtered = projects.filter(p => {
         const matchStatus = currentFilter === 'all' || p.status === currentFilter;
+        const matchFit = !selectedFit || (p.fit || '') === selectedFit;
         const matchHook = !selectedHook || (p.hook || '').trim() === selectedHook;
         const matchLoc = !selectedLocation || (p.location || '').trim() === selectedLocation;
 
@@ -1663,11 +2063,12 @@
           p.hook,
           p.yarn,
           p.pattern,
-          p.notes
+          p.notes,
+          FIT_LABELS[p.fit] || ''
         ].filter(Boolean).join(' ').toLowerCase();
 
         const matchSearch = !searchQuery || haystack.includes(searchQuery);
-        return matchStatus && matchHook && matchLoc && matchSearch;
+        return matchStatus && matchFit && matchHook && matchLoc && matchSearch;
       });
 
       const countLabel = document.getElementById('filter-count-label');
@@ -1695,12 +2096,14 @@
       container.innerHTML = filtered.map(p => {
         const st = statusLabels[p.status] || statusLabels.active;
         const daysInfo = getDaysText(p.startDate, p.endDate);
+        const fitLabel = p.fit ? FIT_LABELS[p.fit] : '';
         return `
           <div class="project-card" onclick="openDetail('${p.id}')">
             <div class="card-top">
               <h2 class="card-title">${escapeHtml(p.name)}</h2>
               <span class="badge ${st.cls}">${st.text}</span>
             </div>
+            ${fitLabel ? `<div class="fit-tag">${escapeHtml(fitLabel)}</div>` : ''}
             ${p.location ? `<div class="location-tag">👜 ${escapeHtml(p.location)}</div>` : ''}
             <div class="card-meta">
               ${p.hook ? `<span>🪝 ${escapeHtml(p.hook)}</span>` : ''}
@@ -1728,6 +2131,7 @@
         <button class="icon-btn" onclick="switchTab('list')">← Zurück</button>
       `;
 
+      document.getElementById('det-fit').innerText = p.fit ? FIT_LABELS[p.fit] : 'Noch nicht festgelegt';
       document.getElementById('det-location').innerText = p.location || 'Kein Ort eingetragen';
       document.getElementById('det-start').innerText = formatDate(p.startDate);
 
@@ -1927,6 +2331,7 @@
         document.getElementById('form-id').value = p.id;
         document.getElementById('form-name').value = p.name;
         document.getElementById('form-status').value = p.status;
+        document.getElementById('form-fit').value = p.fit || '';
         document.getElementById('form-hook').value = p.hook || '';
         document.getElementById('form-location').value = p.location || '';
         document.getElementById('form-start').value = p.startDate || '';
@@ -1941,6 +2346,7 @@
         document.getElementById('header-actions').innerHTML = `<button class="icon-btn" onclick="switchTab('list')">Abbrechen</button>`;
         document.getElementById('project-form').reset();
         document.getElementById('form-id').value = '';
+        document.getElementById('form-fit').value = '';
         document.getElementById('form-start').value = new Date().toISOString().split('T')[0];
         delBtn.classList.add('hidden');
       }
@@ -1959,6 +2365,7 @@
       const data = {
         name: document.getElementById('form-name').value.trim(),
         status: statusVal,
+        fit: document.getElementById('form-fit').value,
         hook: document.getElementById('form-hook').value.trim(),
         location: document.getElementById('form-location').value.trim(),
         startDate: document.getElementById('form-start').value,
